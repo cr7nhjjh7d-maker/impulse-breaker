@@ -598,6 +598,76 @@ input[type="number"]:focus, input[type="text"]:focus { border-color: var(--accen
   html { scroll-behavior: auto; }
 }
 
+/* ── 음성 명령 바 (전체 UI 음성 명령) ── */
+.vbar { display: flex; align-items: center; gap: 6px; margin: 10px 2px 0; min-width: 0; }
+.vmic {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 13px; border: 1px solid var(--line2);
+  background: var(--panel); color: var(--accent); display: inline-flex; align-items: center; justify-content: center;
+}
+.vmic svg { width: 20px; height: 20px; display: block; }
+.vmic:active { transform: scale(.96); }
+.vmic.listening { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); animation: ibPulse 1.1s ease-in-out infinite; }
+@keyframes ibPulse { 50% { transform: scale(1.07); } }
+.vbar input[type="text"] {
+  flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; height: 44px; padding: 0 11px;
+  border: 1px solid var(--line2); border-radius: 13px; background: var(--panel); color: var(--ink);
+  font-size: 13.5px; font-weight: 600;
+}
+.vbar input[type="text"]::placeholder { color: var(--muted2); font-weight: 500; }
+.vgo {
+  flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 13px; border: 1px solid var(--accent);
+  background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; white-space: nowrap;
+}
+.vgo:active { transform: translateY(1px); }
+.venv { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.vhelp { margin: 6px 2px 0; }
+.vhelp .quicklabel { margin-top: 0; }
+.vchips { margin-top: 3px; }
+.vchips .chip { font-size: 12px; padding: 8px 11px; }
+.vheard { margin: 6px 2px 0; font-size: 11.8px; font-weight: 700; color: var(--accent); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ── 노동시간 환산 ── */
+.workbox { margin-top: 12px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); min-width: 0; }
+.wb-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.wb-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.wb-edit {
+  min-height: 44px; padding: 0 11px; border-radius: 11px; border: 1px solid var(--line2);
+  background: var(--panel); color: var(--accent); font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.wb-edit:active { transform: translateY(1px); }
+.wb-main { margin: 0; font-size: 13.5px; line-height: 1.5; font-weight: 900; color: var(--gold); word-break: keep-all; overflow-wrap: anywhere; }
+.wb-src { margin: 4px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.wb-editbox { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.wb-editbox > label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 800; color: var(--ink2); }
+.wb-editbox .inrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.wb-editbox .btn { min-height: 48px; white-space: nowrap; }
+.wb-btns { margin-top: 6px; }
+.wb-btns .btn { width: 100%; }
+.timer-work {
+  margin: 0 auto 10px; max-width: 330px; padding: 8px 10px; border-radius: 12px;
+  background: var(--gold-soft); color: var(--gold-ink); font-size: 12.8px; line-height: 1.5; font-weight: 800;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.workhit {
+  margin: 0 0 10px; padding: 9px 11px; border-radius: 13px; background: var(--gold-soft); color: var(--gold-ink);
+  font-size: 13px; line-height: 1.5; font-weight: 800; text-align: center; word-break: keep-all; overflow-wrap: anywhere;
+}
+
+/* ── 현실 행동 가이드 ── */
+.realcard { margin-bottom: 12px; }
+.real-item { margin-top: 8px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); min-width: 0; }
+.real-item b { display: block; font-size: 13px; font-weight: 900; color: var(--ink); letter-spacing: -.015em; line-height: 1.4; margin-bottom: 4px; word-break: keep-all; overflow-wrap: anywhere; }
+.real-item p { margin: 0; font-size: 12.5px; line-height: 1.58; color: var(--ink2); word-break: keep-all; overflow-wrap: anywhere; }
+.gcard .real-item p { margin: 0; font-size: 12.5px; line-height: 1.58; color: var(--ink2); }
+
+/* ── 확인 모달: 말로 대답 ── */
+.modal-body .btn.cfvoice { width: 100%; margin-top: 8px; }
+.cfvbox { margin-top: 8px; }
+.cfvbox .cmdrow { display: flex; gap: 8px; min-width: 0; }
+.cfvbox input[type="text"] { flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; height: 44px; font-size: 14px; padding: 0 11px; }
+.modal-body .cfvbox .btn { width: auto; margin-top: 0; flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+.cfvstate { margin: 6px 0 0; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1015,6 +1085,20 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     </div>
   </header>
 
+  <div class="vbar" id="voiceBar" role="search" aria-label="" data-i18n-aria="voice.barAria">
+    <button type="button" class="vmic" id="btnMic" aria-pressed="false" aria-label="" data-i18n-aria="voice.micAria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/></svg>
+    </button>
+    <input type="text" id="cmdIn" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="" data-i18n-ph="voice.ph" aria-label="" data-i18n-aria="voice.ph">
+    <button type="button" class="vgo" id="btnCmd" data-i18n="voice.run"></button>
+  </div>
+  <p class="venv" id="voiceEnv" hidden></p>
+  <div class="vhelp" id="voiceHelp" hidden>
+    <span class="quicklabel" data-i18n="voice.examplesLabel"></span>
+    <div class="chiprow vchips" id="cmdChips"></div>
+  </div>
+  <p class="vheard" id="voiceHeard" hidden></p>
+
   <nav class="tabs" id="tabs" role="tablist" aria-label="" data-i18n-aria="navAria">
     <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="breaker" data-i18n="tab.breaker"></button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="savings" data-i18n="tab.savings"></button>
@@ -1064,6 +1148,30 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
             <div class="chiprow" id="quickRow" role="group" aria-label="" data-i18n-aria="breaker.quickAria"></div>
             <p class="help" id="amountHelp" data-i18n="breaker.helpAmount"></p>
             <p class="help" id="amountErr" hidden></p>
+
+            <div class="workbox" id="workBox" aria-live="polite">
+              <div class="wb-hd">
+                <span class="wb-lbl" data-i18n="work.label"></span>
+                <button type="button" class="wb-edit" id="btnWage" aria-expanded="false" aria-controls="wageBox" data-i18n="work.edit"></button>
+              </div>
+              <p class="wb-main" id="workMain"></p>
+              <p class="wb-src" id="workSrc"></p>
+              <div class="wb-editbox" id="wageBox" hidden>
+                <label for="inWage" data-i18n="work.wageLabel"></label>
+                <div class="inrow">
+                  <div class="inwrap">
+                    <input type="number" id="inWage" inputmode="numeric" min="100" max="1000000" step="10" placeholder="" data-i18n-ph="work.wagePh" aria-label="" data-i18n-aria="work.wageLabel" autocomplete="off">
+                    <span class="unit" data-i18n="work.wageUnit"></span>
+                  </div>
+                  <button type="button" class="btn primary" id="btnWageSave" data-i18n="work.wageSave"></button>
+                </div>
+                <p class="help" id="wageErr" hidden></p>
+                <div class="wb-btns">
+                  <button type="button" class="btn ghost" id="btnWageReset" data-i18n="work.wageDefault"></button>
+                </div>
+                <p class="help" id="wageHelp" data-i18n="work.wageHelp"></p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1094,6 +1202,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           <p class="q-text" id="qText"></p>
           <p class="q-hint" id="qHint"></p>
           <div class="timer-meta" id="timerMeta"></div>
+          <p class="timer-work" id="timerWork"></p>
           <p class="timer-note" data-i18n="timer.note"></p>
           <button type="button" class="btn ghost mid" id="btnCancelTimer" data-i18n="timer.cancel"></button>
         </div>
@@ -1107,6 +1216,8 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           <p class="lede" id="doneSub"></p>
         </div>
 
+        <p class="workhit" id="doneWork"></p>
+
         <div class="card altcard">
           <div class="alt-card-hd">
             <b data-i18n="done.recTitle"></b>
@@ -1114,6 +1225,15 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           </div>
           <p class="alt-sub" id="altSub"></p>
           <div id="altList"></div>
+        </div>
+
+        <div class="card realcard" id="realCard">
+          <div class="alt-card-hd">
+            <b data-i18n="real.doneTitle"></b>
+            <span class="reason-tag" data-i18n="real.tag"></span>
+          </div>
+          <p class="alt-sub" id="realSub"></p>
+          <div id="realList"></div>
         </div>
 
         <div class="choicegrid">
@@ -1238,8 +1358,23 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <p class="formula" data-i18n="guide.oppFormula"></p>
       </article>
       <article class="card gcard">
+        <h2 class="h3" data-i18n="guide.workT"></h2>
+        <p data-i18n="guide.workB"></p>
+        <p class="formula" data-i18n="guide.workFormula"></p>
+      </article>
+      <article class="card gcard">
         <h2 class="h3" data-i18n="guide.goalT"></h2>
         <p data-i18n="guide.goalB"></p>
+      </article>
+      <article class="card gcard realcard" id="realCardGuide">
+        <h2 class="h3" data-i18n="real.title"></h2>
+        <p class="g-note" data-i18n="real.lede"></p>
+        <div class="real-list">
+          <div class="real-item"><b data-i18n="real.hungerT"></b><p data-i18n="real.hungerB"></p></div>
+          <div class="real-item"><b data-i18n="real.cartT"></b><p data-i18n="real.cartB"></p></div>
+          <div class="real-item"><b data-i18n="real.swapT"></b><p data-i18n="real.swapB"></p></div>
+          <div class="real-item"><b data-i18n="real.aiT"></b><p data-i18n="real.aiB"></p></div>
+        </div>
       </article>
       <article class="card gcard">
         <h2 class="h3" data-i18n="guide.dataT"></h2>
@@ -1316,7 +1451,7 @@ I18N.ko = {
   brand: { title: '60초 브레이커', sub: '결제 직전 숨 고르기 · 절약 누적기' },
   navAria: '화면 탭',
   tab: { breaker: '브레이커', savings: '절약 기록', guide: '기준·도구' },
-  fmt: { won: '{n}원', times: '{n}회', pct: '{p}%', minutes: '{n}분', sec: '{n}초' },
+  fmt: { won: '{n}원', times: '{n}회', pct: '{p}%', minutes: '{n}분', sec: '{n}초', h: '{h}시간 {m}분', h0: '{h}시간', m: '{m}분', under: '1분 미만' },
   reason: { label: 'AI 추천 이유' },
   type: { delivery: '야식·배달', shopping: '쇼핑·충동구매', cafe: '카페·간식', other: '기타' },
   typeD: { delivery: '밤에 배달·야식', shopping: '장바구니·앱 결제', cafe: '커피·디저트·간식', other: '그 밖의 지출' },
@@ -1374,7 +1509,7 @@ I18N.ko = {
     spend: '그래도 결제하기',
     again: '다시 설정하기',
     recTitle: '지금 바로 대체하기 좋은 5분 행동',
-    recContext: '{type} · {time} 맞춤 추천',
+    recContext: '{type} · {time} 맞춤 추천 · 현실 가이드 반영',
     recFav: '저장',
     recFavAria: '대체 행동 즐겨찾기',
     recFavOn: '저장됨',
@@ -1475,6 +1610,9 @@ I18N.ko = {
     oppT: '기회비용 환산은 가정이에요',
     oppB: '“이 돈이면 전기기능사 응시료 N회, 일본 항공권 N%” 같은 환산은 아낀 돈을 다른 선택지와 견줘 보도록 돕는 참고치예요. 실제 가격·금리는 시점과 조건에 따라 달라질 수 있어요.',
     oppFormula: '월 환산 = 하루 평균 절약액 × 30 · 연 환산 = 하루 평균 절약액 × 365',
+    workT: '노동시간 환산은 이렇게 계산해요',
+    workB: '금액을 2026년 대한민국 최저시급(시간급 10,320원, 고용노동부 고시 제2025-47호 · 2026.1.1~12.31 적용)으로 나눠, 그 돈을 쓰면 몇 시간 몇 분을 일해야 버는 돈인지 보여줘요. 내 시급이 다르면 “시급 변경”에서 바꿀 수 있고 계산은 기기 안에서만 이뤄져요. 세금·주휴수당 등은 반영하지 않은 단순 환산이에요.',
+    workFormula: '노동시간 = 금액 ÷ 시급(10,320원) · 분 단위 반올림',
     goalT: '연속 참기와 목표',
     goalB: '연속 참기는 가장 최근 기록부터 거슬러 올라가며 “참았다!”가 이어진 횟수예요. “그래도 결제하기”를 기록하면 연속 참기는 0으로 돌아가지만 최고 연속 기록은 남아요. 목표 금액을 정하면 진행률과 남은 금액, 현재 속도로 달성까지 걸릴 날짜를 보여줘요.',
     dataT: '기록과 백업',
@@ -1557,7 +1695,7 @@ I18N.ko = {
     wash: { t: '세수하고 양치하기', r: '찬물로 세수하고 양치를 하면 입이 개운해지고 배고픔 신호도 한풀 꺾여요. 조명도 한 단계 낮춰 보세요.' },
     fridge: { t: '냉장고·찬장부터 확인하기', r: '집에 이미 있는 재료로 간단히 먹을 수 있는 게 있을지 먼저 살펴보세요. 배달을 부르기 전에 5분이면 충분해요.' },
     walk: { t: '5분 가볍게 걷거나 스트레칭하기', r: '자리에서 일어나 몸을 움직이면 충동이 잦아드는 경우가 많아요. 집 앞이나 방 안에서 5분만 걸어 보세요.' },
-    cart: { t: '장바구니에 담아두고 24시간 뒤 다시 보기', r: '지금 결제하지 않고 장바구니에만 담아 두세요. 내일 다시 봤을 때 여전히 갖고 싶다면 그때 사도 늦지 않아요.' },
+    cart: { t: '결제창만 닫고 24시간 장바구니 보류', r: '지금 결제하지 말고 결제창만 닫은 채 장바구니에 담아 두세요. 내일 낮 12시에 다시 봤을 때 여전히 갖고 싶으면 그때 사도 늦지 않아요.' },
     list3: { t: '사고 싶은 이유 3줄 적기', r: '왜 갖고 싶은지 세 줄로 적어 보세요. 막연한 설렘이 아니라 정말 필요한 이유인지 바로 드러나요.' },
     stretch: { t: '목·어깨 5분 스트레칭하기', r: '화면을 보며 굳은 목과 어깨를 풀어 주세요. 몸이 편해지면 지금의 조급함도 한결 가벼워져요.' },
     tea: { t: '집에서 따뜻한 차 우려 마시기', r: '커피나 단 간식 대신 집에 있는 차를 한 잔 우려 보세요. 카페에 쓰려던 돈과 기다림을 모두 아낄 수 있어요.' },
@@ -1567,7 +1705,9 @@ I18N.ko = {
     hello: { t: '가족·친구에게 안부 연락 한 번', r: '소소하게 연락해 보세요. 대화만으로도 채워지지 않던 기분이 한결 나아지고 쇼핑 생각도 흐려져요.' },
     quest: { t: '좋아하는 게임 일일 숙제 5분만', r: '짧게 게임에 집중하면 충동을 잊는 데 도움이 돼요. 다만 5분만 하고 결제 창은 열지 않기로 정해 두세요.' },
     lie: { t: '스마트폰 내려놓고 60초 더 누워 있기', r: '밤 시간대에는 피곤함이 충동을 키우기 쉬워요. 불을 끄고 1분만 눈을 감고 쉬어 보세요.' },
-    eggrice: { t: '집에 있는 재료로 간단히 한 끼 만들기', r: '계란밥·김밥·샌드위치처럼 5분이면 되는 한 끼를 먼저 떠올려 보세요. 배달보다 빠르고 돈도 아낄 수 있어요.' }
+    eggrice: { t: '집에 있는 재료로 간단히 한 끼 만들기', r: '계란밥·김밥·샌드위치처럼 5분이면 되는 한 끼를 먼저 떠올려 보세요. 배달보다 빠르고 돈도 아낄 수 있어요.' },
+    hunger10: { t: '진짜 배고픔 vs 가짜 식욕 10분 테스트', r: '따뜻한 물 한 잔이나 계란 같은 심심한 음식으로 10분만 버텨 보세요. 여전히 배가 고프면 진짜 배고픔이고, 그냥 지나가면 가짜 식욕이에요.' },
+    smallswap: { t: '배달 최소주문 대신 집·편의점 소액 대체', r: '못 참겠다면 배달 최소주문에 맞춰 더 담지 말고, 집에 있는 재료나 편의점 소액 대체로 바꿔 10,000원 이상 덜 쓰는 차선책을 택해 보세요.' }
   },
 
   aria: {
@@ -1576,6 +1716,77 @@ I18N.ko = {
     goalBar: '목표 달성 진행률',
     copySummary: '결과 요약 복사',
     undoRestore: '되돌리기'
+  },
+
+  work: {
+    label: '노동시간 환산',
+    edit: '시급 변경',
+    minLabel: '2026년 최저시급',
+    customLabel: '내가 설정한 시급',
+    timer: '이 돈을 쓰면 {label}({wage}/시간) 기준 약 {dur} 일해야 버는 돈이에요.',
+    done: '이 돈은 약 {dur} 일해야 버는 돈이에요.',
+    savedTitle: '노동시간으로 보면',
+    saved: '이 돈은 약 {dur} 일해서 버는 돈이에요. 그만큼 일하지 않고 지켰어요.',
+    spent: '이 돈은 약 {dur} 일해서 버는 돈이에요. 다음엔 이 시간을 떠올려 보세요.',
+    empty: '금액을 입력하면 약 몇 분 일해야 버는 돈인지 바로 보여줘요.',
+    src: '출처: 고용노동부 고시 제2025-47호(2025.8.5.) · 2026.1.1~12.31 적용 · 세전 단순 환산',
+    srcCustom: '직접 설정한 시급 기준 · 기본값은 2026년 최저시급 10,320원이에요.',
+    wageLabel: '기준 시급 (원/시간)',
+    wageUnit: '원/시간',
+    wagePh: '예: 10320',
+    wageHelp: '기본값은 2026년 대한민국 최저시급 시간급 10,320원이에요. 내 시급이나 다른 기준이 있으면 바꿔서 환산할 수 있어요.',
+    wageSave: '시급 저장',
+    wageDefault: '기본 시급으로 되돌리기',
+    wageSaved: '시급을 {wage}/시간으로 바꿨어요',
+    wageReset: '기본 시급(2026년 최저시급 10,320원)으로 되돌렸어요',
+    wageBad: '시급은 100원 이상 1,000,000원 이하로 입력하세요.',
+    copy: '노동시간 환산: 누적 {total} ≈ 약 {dur} 일한 값'
+  },
+
+  real: {
+    tag: '현실 가이드',
+    title: '야식·쇼핑 상황별 현실 행동 가이드 4종',
+    lede: '60초 뒤에도 못 참겠을 때 바로 쓸 수 있는 현실적인 행동이에요. AI 추천이 내 유형·시간대·금액에 맞는 가이드를 골라 함께 보여줘요.',
+    hungerT: '① 진짜 배고픔 vs 가짜 식욕 10분 테스트',
+    hungerB: '따뜻한 물 한 잔이나 계란 같은 심심한 음식(자극적인 배달·간식 말고)을 기준으로 10분만 버텨 보세요. 그 뒤에도 여전히 배가 고프면 진짜 배고픔, 그냥 지나가면 가짜 식욕일 가능성이 커요.',
+    cartT: '② 24시간 장바구니 보류 룰',
+    cartB: '결제창만 닫고 장바구니에 담아 두세요. 내일 낮 12시에 다시 열어 봤을 때도 여전히 갖고 싶으면 그때 사도 늦지 않아요.',
+    swapT: '③ 못 참을 때 손실 최소화 차선책',
+    swapB: '정말 못 참겠다면 배달 최소주문 금액을 맞추려고 더 담기보다, 집에 있는 재료나 편의점 소액 대체로 바꿔 10,000원 이상 덜 쓰는 쪽이 낫습니다.',
+    aiT: '④ AI 맞춤 대체 행동 추천',
+    aiB: '위 10분 테스트·24시간 룰·손실 최소화 차선책을 내 유형·시간대·금액에 맞춰 골라, 60초 완료 화면의 5분 대체 행동과 결과 화면에 함께 보여줘요.',
+    match: '{type} · {time} · {amount}에 맞춘 현실 가이드',
+    doneTitle: '지금 상황에 맞는 현실 가이드',
+    resultTitle: '현실 가이드 한 가지'
+  },
+
+  voice: {
+    barAria: '음성 명령',
+    micAria: '음성 명령 말하기',
+    micStop: '듣는 중… 탭해서 멈추기',
+    ph: '음성 명령: 예) 야식 25000원 시작',
+    run: '실행',
+    envWeb: '이 브라우저는 음성 인식(Web Speech API)을 지원해요. 마이크를 누르고 말하거나 아래 명령을 입력하세요. 음성은 브라우저가 인식 서비스로 보낼 수 있어요.',
+    envFallback: '이 환경(앱 안 브라우저)에서는 마이크 음성 인식을 쓸 수 없어 키보드 받아쓰기·직접 입력으로 자동 전환했어요. 입력칸의 마이크 키로 말하거나 예시 명령을 눌러 보세요.',
+    examplesLabel: '예시 명령 — 눌러서 바로 실행',
+    fallbackToast: '이 환경은 음성 인식을 지원하지 않아요. 키보드 받아쓰기나 직접 입력으로 명령해 주세요.',
+    heard: '들은 말: “{text}”',
+    typed: '입력한 명령: “{text}”',
+    unknown: '‘{text}’ 명령은 몰라요. 예: 야식 25000원 시작, 타이머 취소, 절약 기록 보기, 설정 열기, 전체 초기화.',
+    errNotAllowed: '마이크 권한이 없어요. 명령 입력칸에 직접 말하거나 입력해 주세요.',
+    errNoSpeech: '잘 못 들었어요. 한 번 더 말해 보세요.',
+    errFailed: '음성 인식을 못 했어요. 명령 입력칸을 이용해 주세요.',
+    started: '60초 브레이커를 시작했어요.',
+    stopped: '타이머를 취소했어요.',
+    nothingCancel: '취소할 동작이 없어요.',
+    setupDone: '{type} · {amount}으로 설정했어요.',
+    moved: '화면을 옮겼어요.',
+    needDone: '60초 완료 화면에서만 “참았다”나 “그래도 결제”를 말할 수 있어요.',
+    needYesNo: '확인 창이 열려 있을 때는 “확인” 또는 “취소”라고 말해 주세요.',
+    resetSetup: '설정 화면으로 돌아갔어요.',
+    answerBtn: '말로 대답하기',
+    answerPh: '“확인” 또는 “취소”라고 입력',
+    listeningNow: '듣고 있어요… “확인” 또는 “취소”라고 말해 주세요.'
   }
 };
 
@@ -1584,7 +1795,7 @@ I18N.en = {
   brand: { title: '60-Second Breaker', sub: 'Pause before you pay · savings tracker' },
   navAria: 'Screen tabs',
   tab: { breaker: 'Breaker', savings: 'Savings', guide: 'Guide & tools' },
-  fmt: { won: '₩{n}', times: '{n}×', pct: '{p}%', minutes: '{n} min', sec: '{n}s' },
+  fmt: { won: '₩{n}', times: '{n}×', pct: '{p}%', minutes: '{n} min', sec: '{n}s', h: '{h} hr {m} min', h0: '{h} hr', m: '{m} min', under: 'under 1 min' },
   reason: { label: 'AI pick reason' },
   type: { delivery: 'Late-night food · delivery', shopping: 'Shopping · impulse buy', cafe: 'Cafe · snack', other: 'Other' },
   typeD: { delivery: 'Delivery or midnight snack', shopping: 'Cart or in-app checkout', cafe: 'Coffee, dessert, snack', other: 'Any other spending' },
@@ -1643,7 +1854,7 @@ I18N.en = {
     spend: 'Buy it anyway',
     again: 'Change settings',
     recTitle: 'Good 5-minute alternatives to do right now',
-    recContext: 'Personalised for {type} · {time}',
+    recContext: 'Personalised for {type} · {time} · with reality guides',
     recFav: 'Save',
     recFavAria: 'Save alternative to favourites',
     recFavOn: 'Saved',
@@ -1744,6 +1955,9 @@ I18N.en = {
     oppT: 'Opportunity-cost figures are estimates',
     oppB: 'Conversions such as “electrician exam fees × N, Japan flight N%” are reference figures to compare your savings with other choices. Real prices and rates vary by time and conditions.',
     oppFormula: 'Monthly = daily average saved × 30 · Yearly = daily average saved × 365',
+    workT: 'How the work-time equivalent is calculated',
+    workB: 'The amount is divided by Korea’s 2026 minimum wage (₩10,320 per hour, Ministry of Employment and Labor Notice No. 2025-47 · in effect 1 Jan–31 Dec 2026) to show roughly how long you would have to work to earn it. If your own hourly wage differs, change it in “Change wage”. The calculation stays on your device and is a simple pre-tax equivalent that does not include tax or weekly holiday pay.',
+    workFormula: 'Work time = amount ÷ hourly wage (₩10,320) · rounded to the nearest minute',
     goalT: 'Streaks and goals',
     goalB: 'Your current streak counts how many “I resisted!” records in a row run back from the latest record. Recording “Buy it anyway” resets the current streak to 0, while your best streak stays. Set a goal amount to see progress, what is left, and the estimated days to reach it at your current pace.',
     dataT: 'Records and backup',
@@ -1827,7 +2041,7 @@ I18N.en = {
     wash: { t: 'Wash your face and brush your teeth', r: 'Splashing cold water and brushing your teeth refreshes your mouth and takes the edge off hunger. Turn the lights down a notch too.' },
     fridge: { t: 'Check the fridge and cupboards first', r: 'See whether something at home could make a quick bite before ordering delivery. Five minutes is enough to look.' },
     walk: { t: 'Take a 5-minute walk or stretch', r: 'Getting up and moving often takes the edge off an urge. Walk 5 minutes outside your door or around the room.' },
-    cart: { t: 'Leave it in the cart and revisit in 24 hours', r: 'Do not check out now — just add it to your cart. If you still want it tomorrow, buying it then is soon enough.' },
+    cart: { t: 'Close the checkout only, keep it in the cart for 24 hours', r: 'Do not pay now — just close the checkout screen and leave it in your cart. If you still want it tomorrow at noon, buying it then is not too late.' },
     list3: { t: 'Write 3 lines on why you want it', r: 'Write three lines about why you want it. You will quickly see whether this is genuine need or passing excitement.' },
     stretch: { t: '5-minute neck and shoulder stretch', r: 'Loosen the neck and shoulders stiffened by screens. A comfortable body makes the urge feel lighter too.' },
     tea: { t: 'Brew a warm cup of tea at home', r: 'Instead of coffee or a sweet snack, brew tea you already have. You save both the cafe money and the wait.' },
@@ -1837,7 +2051,9 @@ I18N.en = {
     hello: { t: 'Send a quick hello to family or a friend', r: 'Reach out briefly. A short chat can fill the emptiness you were trying to buy your way out of, and shopping thoughts fade.' },
     quest: { t: '5 minutes of daily quests in a game you like', r: 'A short burst of game focus helps you forget the urge. Just decide to stop after 5 minutes and not open the checkout window.' },
     lie: { t: 'Put the phone down and lie still for 60 more seconds', r: 'Late at night, tiredness tends to feed urges. Turn off the light and rest with your eyes closed for one minute.' },
-    eggrice: { t: 'Make a simple meal from what is at home', r: 'Think of a 5-minute meal first — egg rice, a roll, a sandwich. It is faster than delivery and saves money too.' }
+    eggrice: { t: 'Make a simple meal from what is at home', r: 'Think of a 5-minute meal first — egg rice, a roll, a sandwich. It is faster than delivery and saves money too.' },
+    hunger10: { t: 'Real hunger vs false appetite: 10-minute test', r: 'Wait 10 minutes with a glass of warm water or a plain food like an egg. If you are still hungry, it is real hunger; if the urge passes, it was false appetite.' },
+    smallswap: { t: 'Swap the delivery minimum for a small item at home or a convenience store', r: 'If you truly cannot resist, do not add more to meet a delivery minimum. Swap to ingredients at home or a small convenience-store item and spend at least ₩10,000 less.' }
   },
 
   aria: {
@@ -1846,6 +2062,77 @@ I18N.en = {
     goalBar: 'Goal progress bar',
     copySummary: 'Copy result summary',
     undoRestore: 'Undo'
+  },
+
+  work: {
+    label: 'Work-time equivalent',
+    edit: 'Change wage',
+    minLabel: '2026 minimum wage',
+    customLabel: 'My hourly wage',
+    timer: 'At {label} ({wage}/hr), this purchase equals about {dur} of work.',
+    done: 'This money equals about {dur} of work.',
+    savedTitle: 'In work hours',
+    saved: 'This money equals about {dur} of work — time you did not have to work.',
+    spent: 'This money equals about {dur} of work. Remember that time next round.',
+    empty: 'Enter an amount to see how long you would have to work to earn it.',
+    src: 'Source: Korean Ministry of Employment and Labor Notice No. 2025-47 (5 Aug 2025), in effect 1 Jan–31 Dec 2026. Simple pre-tax equivalent.',
+    srcCustom: 'Using your own hourly wage. Default: 2026 Korean minimum wage of ₩10,320/hr.',
+    wageLabel: 'Hourly wage (₩/hr)',
+    wageUnit: '₩/hr',
+    wagePh: 'e.g. 10320',
+    wageHelp: 'The default is Korea’s 2026 minimum wage of ₩10,320 per hour. You can enter your own hourly wage to convert with it.',
+    wageSave: 'Save wage',
+    wageDefault: 'Reset to default wage',
+    wageSaved: 'Hourly wage set to {wage}/hr',
+    wageReset: 'Restored the default (2026 minimum wage, ₩10,320/hr)',
+    wageBad: 'Enter an hourly wage between ₩100 and ₩1,000,000.',
+    copy: 'Work-time equivalent: {total} saved ≈ about {dur} of work'
+  },
+
+  real: {
+    tag: 'Reality guide',
+    title: '4 real-life guides for late-night food and shopping urges',
+    lede: 'Practical moves for when the urge is still there after 60 seconds. The AI pick chooses the guides that fit your type, time of day and amount.',
+    hungerT: '① Real hunger vs. false appetite: the 10-minute test',
+    hungerB: 'Think of a glass of warm water or a plain food like an egg (not the tempting delivery or snack) and wait 10 minutes. If you are still hungry afterwards, it is real hunger; if the urge passes, it was probably false appetite.',
+    cartT: '② The 24-hour cart hold rule',
+    cartB: 'Close only the checkout screen and leave the items in your cart. Come back tomorrow at noon — if you still want it then, buying it is not too late.',
+    swapT: '③ Damage-control fallback when you cannot hold out',
+    swapB: 'If you truly cannot resist, do not add more items just to meet a delivery minimum. Swap to ingredients at home or a small convenience-store item instead and spend at least ₩10,000 less.',
+    aiT: '④ AI-tailored alternative actions',
+    aiB: 'These 10-minute test, 24-hour hold and damage-control rules are matched to your type, time of day and amount, and shown with the 5-minute alternatives on the 60-second complete screen and on the result screen.',
+    match: 'Reality guide for {type} · {time} · {amount}',
+    doneTitle: 'Reality guides for this moment',
+    resultTitle: 'One reality guide'
+  },
+
+  voice: {
+    barAria: 'Voice commands',
+    micAria: 'Speak a voice command',
+    micStop: 'Listening… tap to stop',
+    ph: 'e.g. start delivery 25000',
+    run: 'Run',
+    envWeb: 'This browser supports speech recognition (Web Speech API). Tap the mic and speak, or type a command below. Your browser may send speech to a recognition service.',
+    envFallback: 'Speech recognition is not available in this environment (in-app browser), so it switched to keyboard dictation or typing. Use your keyboard’s mic key or tap an example command.',
+    examplesLabel: 'Example commands — tap to run',
+    fallbackToast: 'Speech recognition is not supported here. Use keyboard dictation or type your command.',
+    heard: 'Heard: “{text}”',
+    typed: 'Typed command: “{text}”',
+    unknown: 'I don’t know the command “{text}”. Try: start delivery 25000, cancel timer, show savings, open settings, reset all.',
+    errNotAllowed: 'Microphone permission is blocked. Please type or dictate the command instead.',
+    errNoSpeech: 'I didn’t catch that. Please say it once more.',
+    errFailed: 'Speech recognition failed. Please use the command box.',
+    started: 'Started the 60-second breaker by voice command.',
+    stopped: 'Timer cancelled.',
+    nothingCancel: 'There is nothing to cancel.',
+    setupDone: 'Set to {type} · {amount}.',
+    moved: 'Switched screen.',
+    needDone: 'You can say “I resisted” or “buy it anyway” only on the 60-second complete screen.',
+    needYesNo: 'While the confirmation dialog is open, say “yes” or “cancel”.',
+    resetSetup: 'Back to the settings screen.',
+    answerBtn: 'Answer by voice',
+    answerPh: 'Type “yes” or “cancel”',
+    listeningNow: 'Listening… say “yes” or “cancel”.'
   }
 };
 
@@ -1854,7 +2141,7 @@ I18N.ja = {
   brand: { title: '60秒ブレーカー', sub: '支払う前のひと呼吸・節約トラッカー' },
   navAria: '画面タブ',
   tab: { breaker: 'ブレーカー', savings: '節約記録', guide: '基準・ツール' },
-  fmt: { won: '{n}ウォン', times: '{n}回', pct: '{p}%', minutes: '{n}分', sec: '{n}秒' },
+  fmt: { won: '{n}ウォン', times: '{n}回', pct: '{p}%', minutes: '{n}分', sec: '{n}秒', h: '{h}時間{m}分', h0: '{h}時間', m: '{m}分', under: '1分未満' },
   reason: { label: 'AIおすすめの理由' },
   type: { delivery: '夜食・デリバリー', shopping: '買い物・衝動買い', cafe: 'カフェ・おやつ', other: 'その他' },
   typeD: { delivery: '夜のデリバリー・夜食', shopping: 'カート・アプリ決済', cafe: 'コーヒー・デザート・おやつ', other: 'その他の出費' },
@@ -1913,7 +2200,7 @@ I18N.ja = {
     spend: 'それでも支払う',
     again: '設定に戻る',
     recTitle: '今すぐ代わりにできる5分の行動',
-    recContext: '{type} · {time} に合わせたおすすめ',
+    recContext: '{type} · {time} に合わせたおすすめ・現実ガイド反映',
     recFav: '保存',
     recFavAria: '代替行動をお気に入りに保存',
     recFavOn: '保存済み',
@@ -2014,6 +2301,9 @@ I18N.ja = {
     oppT: '機会費用の換算は仮定です',
     oppB: '「このお金で電気技能士の受験料N回、日本の航空券N%」のような換算は、節約したお金を別の選択肢と比べるための参考値です。実際の価格・金利は時期や条件によって変わります。',
     oppFormula: '月換算 = 1日平均の節約額 × 30 · 年換算 = 1日平均の節約額 × 365',
+    workT: '労働時間換算の計算方法',
+    workB: '金額を2026年の韓国最低賃金（時給10,320ウォン、雇用労働部告示第2025-47号・2026.1.1〜12.31適用）で割り、そのお金を使うと何時間何分働かないと稼げないかを表示します。自分の時給が違う場合は「時給を変更」で変えられ、計算は端末の中だけで行われます。税金・週休手当などは含まない単純換算です。',
+    workFormula: '労働時間 = 金額 ÷ 時給（10,320ウォン）・分単位で四捨五入',
     goalT: '連続我慢と目標',
     goalB: '連続我慢は、最新の記録からさかのぼって「我慢した！」が続いた回数です。「それでも支払う」を記録すると連続我慢は0に戻りますが、最高連続記録は残ります。目標金額を決めると、進捗率・残り金額・今のペースで達成までの日数を表示します。',
     dataT: '記録とバックアップ',
@@ -2097,7 +2387,7 @@ I18N.ja = {
     wash: { t: '顔を洗って歯を磨く', r: '冷たい水で顔を洗い歯を磨くと口がすっきりし、空腹のサインも和らぎます。照明も一段階落としてみましょう。' },
     fridge: { t: '冷蔵庫・戸棚を先に確認する', r: '家にある材料で簡単に食べられるものがないか先に見てみましょう。デリバリーを頼む前に5分で十分です。' },
     walk: { t: '5分軽く歩くかストレッチする', r: '席を立って体を動かすと衝動が和らぐことが多いです。家の前や部屋の中で5分だけ歩いてみましょう。' },
-    cart: { t: 'カートに入れて24時間後にもう一度見る', r: '今は決済せずカートに入れるだけにしましょう。明日見てもまだ欲しければ、そのときに買っても遅くありません。' },
+    cart: { t: '決済画面だけ閉じてカートに24時間保留', r: '今は決済せず、決済画面だけ閉じてカートに入れたままにしましょう。明日の昼12時にもう一度見てもまだ欲しければ、そのときに買っても遅くありません。' },
     list3: { t: '欲しい理由を3行書く', r: 'なぜ欲しいのか3行で書いてみましょう。漠然とした高まりではなく、本当に必要な理由かがすぐに見えてきます。' },
     stretch: { t: '首・肩を5分ストレッチする', r: '画面を見てこった首と肩をほぐしましょう。体が楽になると、今の焦りも少し軽くなります。' },
     tea: { t: '家で温かいお茶を淹れて飲む', r: 'コーヒーや甘いおやつの代わりに、家にあるお茶を一杯淹れてみましょう。カフェに使うお金も待ち時間も節約できます。' },
@@ -2107,7 +2397,9 @@ I18N.ja = {
     hello: { t: '家族・友人に短く安否の連絡', r: '短く連絡してみましょう。会話だけでも満たされなかった気分が少し良くなり、買い物のことも薄れていきます。' },
     quest: { t: '好きなゲームのデイリーを5分だけ', r: '短くゲームに集中すると衝動を忘れるのに役立ちます。ただし5分だけにして、決済画面は開かないと決めておきましょう。' },
     lie: { t: 'スマホを置いて60秒も横になる', r: '夜の時間帯は疲れが衝動を大きくしやすいです。明かりを消して1分だけ目を閉じて休んでみましょう。' },
-    eggrice: { t: '家にある材料で簡単に一食作る', r: '卵かけご飯・おにぎり・サンドイッチなど、5分でできる一食をまず思い浮かべましょう。デリバリーより早く、お金も節約できます。' }
+    eggrice: { t: '家にある材料で簡単に一食作る', r: '卵かけご飯・おにぎり・サンドイッチなど、5分でできる一食をまず思い浮かべましょう。デリバリーより早く、お金も節約できます。' },
+    hunger10: { t: '本当の空腹 vs 偽の食欲 10分テスト', r: '温かい水一杯や卵のような地味な食べ物で10分だけ耐えてみてください。それでもお腹が空いていれば本当の空腹、そのまま過ぎれば偽の食欲です。' },
+    smallswap: { t: 'デリバリーの最低注文額の代わりに家・コンビニの少額代替', r: 'どうしても我慢できないなら、デリバリーの最低注文額に合わせて追加するのではなく、家にある材料やコンビニの少額の代わりに切り替えて、10,000ウォン以上少なく使う次善策を選びましょう。' }
   },
 
   aria: {
@@ -2116,6 +2408,77 @@ I18N.ja = {
     goalBar: '目標達成の進捗バー',
     copySummary: '結果の要約をコピー',
     undoRestore: '元に戻す'
+  },
+
+  work: {
+    label: '労働時間換算',
+    edit: '時給を変更',
+    minLabel: '2026年最低賃金',
+    customLabel: '設定した時給',
+    timer: 'このお金を使うと{label}（{wage}/時間）基準で約{dur}働かないと稼げない金額です。',
+    done: 'このお金は約{dur}働いて稼ぐ金額です。',
+    savedTitle: '労働時間に換算すると',
+    saved: 'このお金は約{dur}働いて稼ぐ金額です。その分働かずに守りました。',
+    spent: 'このお金は約{dur}働いて稼ぐ金額です。次はこの時間を思い出してみてください。',
+    empty: '金額を入力すると、約何分働いて稼ぐ金額かをすぐ表示します。',
+    src: '出典：韓国雇用労働部告示第2025-47号（2025.8.5）・2026.1.1〜12.31適用・税引前の単純換算',
+    srcCustom: '設定した時給で換算しています。既定値は2026年の最低賃金 10,320ウォンです。',
+    wageLabel: '基準時給（ウォン/時間）',
+    wageUnit: 'ウォン/時間',
+    wagePh: '例：10320',
+    wageHelp: '既定値は2026年の韓国最低賃金 時給10,320ウォンです。自分の時給や別の基準があれば変更して換算できます。',
+    wageSave: '時給を保存',
+    wageDefault: '既定の時給に戻す',
+    wageSaved: '時給を{wage}/時間に変更しました',
+    wageReset: '既定の時給（2026年最低賃金 10,320ウォン）に戻しました',
+    wageBad: '時給は100ウォン以上1,000,000ウォン以下で入力してください。',
+    copy: '労働時間換算：累計{total} ≈ 約{dur}働いた分'
+  },
+
+  real: {
+    tag: '現実ガイド',
+    title: '夜食・買い物の場面別リアルな行動ガイド4選',
+    lede: '60秒たってもまだ我慢できないときに、すぐ使える現実的な行動です。AIのおすすめが、タイプ・時間帯・金額に合うガイドを選んで一緒に表示します。',
+    hungerT: '① 本当の空腹 vs 偽の食欲 10分テスト',
+    hungerB: '温かい水一杯や、卵のような地味な食べ物（刺激の強いデリバリーやおやつではなく）を基準に、10分だけ耐えてみてください。それでもまだお腹が空いていれば本当の空腹、そのまま過ぎれば偽の食欲の可能性が大きいです。',
+    cartT: '② 24時間カート保留ルール',
+    cartB: '決済画面だけ閉じて、カートに入れたままにしておきましょう。明日の昼12時にもう一度見てもまだ欲しければ、そのときに買っても遅くありません。',
+    swapT: '③ 我慢できないときの損を最小にする次善策',
+    swapB: 'どうしても我慢できないなら、デリバリーの最低注文額に合わせて追加するより、家にある材料やコンビニの少額の代わりに切り替えて、10,000ウォン以上少なく使う方が得です。',
+    aiT: '④ AIカスタム代替行動のおすすめ',
+    aiB: '上の10分テスト・24時間ルール・損を最小にする次善策を、タイプ・時間帯・金額に合わせて選び、60秒完了画面の5分代替行動と結果画面に一緒に表示します。',
+    match: '{type}・{time}・{amount}に合わせた現実ガイド',
+    doneTitle: 'いまの場面に合う現実ガイド',
+    resultTitle: '現実ガイドをひとつ'
+  },
+
+  voice: {
+    barAria: '音声コマンド',
+    micAria: '音声コマンドを話す',
+    micStop: '聞き取り中…タップで停止',
+    ph: '例：夜食 25000ウォン スタート',
+    run: '実行',
+    envWeb: 'このブラウザは音声認識（Web Speech API）に対応しています。マイクを押して話すか、下にコマンドを入力してください。音声はブラウザが認識サービスに送ることがあります。',
+    envFallback: 'この環境（アプリ内ブラウザ）ではマイク音声認識を使えないため、キーボードの音声入力・直接入力に自動で切り替えました。入力欄のマイクキーで話すか、例文コマンドをタップしてください。',
+    examplesLabel: '例文コマンド — タップですぐ実行',
+    fallbackToast: 'この環境は音声認識に対応していません。キーボードの音声入力か直接入力で命令してください。',
+    heard: '聞き取った言葉：「{text}」',
+    typed: '入力したコマンド：「{text}」',
+    unknown: '「{text}」というコマンドはわかりません。例：夜食 25000ウォン スタート、タイマー中止、貯金記録を見せて、設定を開く、全リセット。',
+    errNotAllowed: 'マイクの権限がありません。コマンド入力欄に直接入力してください。',
+    errNoSpeech: 'うまく聞き取れませんでした。もう一度話してください。',
+    errFailed: '音声認識ができませんでした。コマンド入力欄をご利用ください。',
+    started: '60秒ブレーカーを開始しました。',
+    stopped: 'タイマーを中止しました。',
+    nothingCancel: '中止する操作はありません。',
+    setupDone: '{type}・{amount}に設定しました。',
+    moved: '画面を切り替えました。',
+    needDone: '「耐えた」「買った」は60秒完了画面でのみ話せます。',
+    needYesNo: '確認ダイアログが開いているときは「はい」または「キャンセル」と話してください。',
+    resetSetup: '設定画面に戻りました。',
+    answerBtn: '音声で答える',
+    answerPh: '「はい」または「キャンセル」と入力',
+    listeningNow: '聞き取り中…「はい」または「キャンセル」と話してください。'
   }
 };
 
@@ -2124,7 +2487,7 @@ I18N.zh = {
   brand: { title: '60秒断路器', sub: '付款前深呼吸 · 省钱累计器' },
   navAria: '界面标签',
   tab: { breaker: '断路器', savings: '省钱记录', guide: '说明·工具' },
-  fmt: { won: '{n}韩元', times: '{n}次', pct: '{p}%', minutes: '{n}分钟', sec: '{n}秒' },
+  fmt: { won: '{n}韩元', times: '{n}次', pct: '{p}%', minutes: '{n}分钟', sec: '{n}秒', h: '{h}小时{m}分钟', h0: '{h}小时', m: '{m}分钟', under: '不到1分钟' },
   reason: { label: 'AI 推荐理由' },
   type: { delivery: '夜宵·外卖', shopping: '购物·冲动消费', cafe: '咖啡·零食', other: '其他' },
   typeD: { delivery: '夜里点外卖、吃夜宵', shopping: '购物车、应用内付款', cafe: '咖啡、甜点、零食', other: '其他支出' },
@@ -2183,7 +2546,7 @@ I18N.zh = {
     spend: '还是付款吧',
     again: '重新设置',
     recTitle: '现在马上可以做的5分钟替代行动',
-    recContext: '为 {type} · {time} 量身推荐',
+    recContext: '为 {type} · {time} 定制推荐 · 融入现实指南',
     recFav: '收藏',
     recFavAria: '收藏替代行动',
     recFavOn: '已收藏',
@@ -2284,6 +2647,9 @@ I18N.zh = {
     oppT: '机会成本折算只是假设',
     oppB: '“这笔钱等于电工证考试费N次、日本机票N%”之类的折算，是帮助你拿省下的钱和其他选择作比较的参考值。实际价格和利率会随时间和条件变化。',
     oppFormula: '按月 = 日均省钱额 × 30 · 按年 = 日均省钱额 × 365',
+    workT: '工时换算怎么算',
+    workB: '把金额除以2026年韩国最低时薪（每小时10,320韩元，雇佣劳动部告示第2025-47号·2026.1.1~12.31适用），显示花这笔钱相当于要工作几小时几分钟才能赚到。如果你的时薪不同，可以在“修改时薪”里更改，计算只在设备内完成。这是不含税金、周休津贴等的简单换算。',
+    workFormula: '工时 = 金额 ÷ 时薪（10,320韩元）· 四舍五入到分钟',
     goalT: '连续忍住与目标',
     goalB: '当前连续次数是从最新记录往前数连续“我忍住了！”的条数。记录“还是付款吧”会把当前连续清零，但最高连续记录会保留。设定目标金额后，会显示进度、剩余金额和按目前速度预计达成的天数。',
     dataT: '记录与备份',
@@ -2367,7 +2733,7 @@ I18N.zh = {
     wash: { t: '洗脸刷牙', r: '用凉水洗脸刷牙会让嘴清爽起来，饥饿感也会缓和一些。顺便把灯光调暗一档。' },
     fridge: { t: '先看看冰箱和橱柜', r: '先看看家里现有的材料能不能简单吃点东西。点外卖之前，花5分钟就够。' },
     walk: { t: '轻走5分钟或拉伸一下', r: '站起来动一动，冲动往往会减弱。在门口或房间里走5分钟试试。' },
-    cart: { t: '先放购物车，24小时后再看', r: '先别付款，只放进购物车。明天再看如果还想要，那时买也不迟。' },
+    cart: { t: '只关付款页，购物车保留24小时', r: '先别付款，只关掉付款页面，把东西留在购物车里。明天中午12点再打开看看，如果那时还想要，再买也不晚。' },
     list3: { t: '写下想要它的3条理由', r: '把为什么想要写成三行。很快就能看出这是真正的需要，还是一时的兴奋。' },
     stretch: { t: '颈肩拉伸5分钟', r: '放松一下被屏幕看僵的脖子和肩膀。身体舒服了，现在的急躁也会轻一些。' },
     tea: { t: '在家泡一杯热茶', r: '用家里的茶代替咖啡或甜零食。既省下咖啡店的钱，也省去了等待。' },
@@ -2377,7 +2743,9 @@ I18N.zh = {
     hello: { t: '给家人或朋友发条简短问候', r: '简单联系一下。聊聊几句，心里空落的感觉会轻一些，购物念头也会淡下去。' },
     quest: { t: '玩喜欢的游戏日常任务5分钟', r: '短暂专注在游戏里有助于忘掉冲动。记得约定好只玩5分钟，并且不要打开付款界面。' },
     lie: { t: '放下手机，再躺60秒', r: '夜里疲惫更容易放大冲动。关灯闭眼休息一分钟试试。' },
-    eggrice: { t: '用家里的材料简单做一餐', r: '先想想5分钟能做好的饭——蛋拌饭、饭团、三明治。比外卖更快，还能省钱。' }
+    eggrice: { t: '用家里的材料简单做一餐', r: '先想想5分钟能做好的饭——蛋拌饭、饭团、三明治。比外卖更快，还能省钱。' },
+    hunger10: { t: '真饿还是假食欲：10分钟测试', r: '先想一杯温水或鸡蛋这类清淡食物，撑过10分钟试试。仍然饿就是真饿；如果就这么过去了，多半是假食欲。' },
+    smallswap: { t: '不凑外卖起送价，改用家里·便利店的小额替代', r: '如果真的忍不住，与其为了凑外卖起送价而加购更多，不如换成家里现有的食材或便利店的小额替代，至少少花10,000韩元更划算。' }
   },
 
   aria: {
@@ -2386,6 +2754,77 @@ I18N.zh = {
     goalBar: '目标完成进度条',
     copySummary: '复制结果摘要',
     undoRestore: '撤销'
+  },
+
+  work: {
+    label: '工时换算',
+    edit: '修改时薪',
+    minLabel: '2026年最低时薪',
+    customLabel: '我设定的时薪',
+    timer: '按{label}（{wage}/小时）算，花这笔钱相当于要工作约{dur}才能赚到。',
+    done: '这笔钱相当于工作约{dur}才能赚到。',
+    savedTitle: '换算成工作时间',
+    saved: '这笔钱相当于工作约{dur}才能赚到，你守住了这段时间。',
+    spent: '这笔钱相当于工作约{dur}才能赚到。下次先想想这段时间。',
+    empty: '输入金额后，马上显示相当于要工作多久才能赚到。',
+    src: '来源：韩国雇佣劳动部告示第2025-47号（2025.8.5）·2026.1.1~12.31适用·税前简单换算',
+    srcCustom: '按你设定的时薪换算。默认值为2026年最低时薪10,320韩元。',
+    wageLabel: '基准时薪（韩元/小时）',
+    wageUnit: '韩元/小时',
+    wagePh: '例：10320',
+    wageHelp: '默认值为2026年韩国最低时薪每小时10,320韩元。如有自己的时薪或其他标准，可以修改后再换算。',
+    wageSave: '保存时薪',
+    wageDefault: '恢复默认时薪',
+    wageSaved: '时薪已改为{wage}/小时',
+    wageReset: '已恢复默认时薪（2026年最低时薪10,320韩元）',
+    wageBad: '时薪请填写100韩元以上、1,000,000韩元以下。',
+    copy: '工时换算：累计{total} ≈ 约工作{dur}的价值'
+  },
+
+  real: {
+    tag: '现实指南',
+    title: '夜宵·购物场景的现实行动指南4条',
+    lede: '坚持完60秒还是忍不住时，能马上用上的现实做法。AI推荐会根据你的类型、时段和金额挑选合适的指南一并显示。',
+    hungerT: '① 真饿还是假食欲：10分钟测试',
+    hungerB: '先想一杯温水或鸡蛋这类清淡食物（不是诱人的外卖或零食），撑过10分钟试试。之后仍然饿就是真饿；如果就这么过去了，多半是假食欲。',
+    cartT: '② 购物车24小时冷静规则',
+    cartB: '只关掉付款页面，把东西留在购物车里。明天中午12点再打开看看，如果那时还想要，再买也不晚。',
+    swapT: '③ 忍不住时减少损失的下策',
+    swapB: '如果真的忍不住，与其为了凑外卖起送价而加购更多，不如换成家里现有的食材或便利店的小额替代，至少少花10,000韩元更划算。',
+    aiT: '④ AI定制替代行动推荐',
+    aiB: '以上10分钟测试、24小时规则和减少损失的下策，会按你的类型、时段和金额挑选，并显示在60秒完成页面的5分钟替代行动和结果页面里。',
+    match: '适合{type}·{time}·{amount}的现实指南',
+    doneTitle: '适合当下场景的现实指南',
+    resultTitle: '一条现实指南'
+  },
+
+  voice: {
+    barAria: '语音指令',
+    micAria: '说出语音指令',
+    micStop: '正在听……再点一下停止',
+    ph: '例：夜宵 25000韩元 开始',
+    run: '执行',
+    envWeb: '此浏览器支持语音识别（Web Speech API）。按麦克风说话，或在下方输入指令。语音可能会被浏览器发送到识别服务。',
+    envFallback: '此环境（应用内浏览器）无法使用麦克风语音识别，已自动切换为键盘听写或直接输入。可用键盘的麦克风键说话，或点按示例指令。',
+    examplesLabel: '示例指令 — 点按立即执行',
+    fallbackToast: '此环境不支持语音识别。请用键盘听写或直接输入指令。',
+    heard: '听到的话：“{text}”',
+    typed: '输入的指令：“{text}”',
+    unknown: '不认识“{text}”这条指令。例如：夜宵 25000韩元 开始、取消计时、查看节省记录、打开设置、全部重置。',
+    errNotAllowed: '没有麦克风权限。请直接在指令输入框里输入。',
+    errNoSpeech: '没有听清。请再说一次。',
+    errFailed: '语音识别失败。请使用指令输入框。',
+    started: '已通过语音指令开始60秒断路器。',
+    stopped: '已取消计时。',
+    nothingCancel: '没有可取消的操作。',
+    setupDone: '已设为{type}·{amount}。',
+    moved: '已切换页面。',
+    needDone: '“忍住了”或“还是买了”只能在60秒完成页面说。',
+    needYesNo: '确认框打开时，请说“确定”或“取消”。',
+    resetSetup: '已回到设置页面。',
+    answerBtn: '用语音回答',
+    answerPh: '输入“确定”或“取消”',
+    listeningNow: '正在听……请说“确定”或“取消”。'
   }
 };
 
@@ -2395,6 +2834,8 @@ I18N.zh = {
    충동구매·야식 60초 브레이커 — 기준 데이터
    · 응시료·교재가·항공권·간식값·금리는 기준일 2026-12-18의
      대략적인 참고 가정입니다. 실제 가격·금리는 달라질 수 있어요.
+   · WAGE: 2026년 대한민국 최저시급 시간급 10,320원
+     (고용노동부 고시 제2025-47호, 2025.8.5. 고시, 2026.1.1~12.31 적용)
    ============================================================ */
 var IB_DATA = {
   APP: 'impulse-breaker',
@@ -2414,6 +2855,8 @@ var IB_DATA = {
     { id: 'trip', amount: 1000000 },
     { id: 'buffer', amount: 100000 }
   ],
+  /* 최저시급 노동시간 환산 — 기본 시급(원/시간)과 직접 설정 범위 */
+  WAGE: { hourly: 10320, year: 2026, min: 100, max: 1000000 },
   /* 기회비용 환산 — kind 'count': 금액 ÷ cost, kind 'rate': 금액 × rate (1년 이자) */
   OPPS: [
     { id: 'exam_fee', kind: 'count', cost: 14500 },
@@ -2425,15 +2868,23 @@ var IB_DATA = {
     { id: 'movie', kind: 'count', cost: 15000 },
     { id: 'interest', kind: 'rate', rate: 0.035 }
   ],
+  /* 현실 행동 가이드 — 유형이 맞고 금액 조건(minAmount)을 넘긴 가이드를
+     시간대에 맞춰 최대 2개 고른다. 문구는 i18n real.<id>T / real.<id>B */
+  GUIDES: [
+    { id: 'hunger', types: ['delivery', 'cafe', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'], minAmount: 0 },
+    { id: 'cart', types: ['shopping', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'], minAmount: 0 },
+    { id: 'swap', types: ['delivery', 'shopping', 'cafe', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'], minAmount: 10000 }
+  ],
   /* 5분 대체 행동 카탈로그 — 유형·시간대 규칙으로 맞춤 추천한다.
-     buckets: night(22~04) · morning(05~10) · afternoon(11~16) · evening(17~21) */
+     buckets: night(22~04) · morning(05~10) · afternoon(11~16) · evening(17~21)
+     hunger10·smallswap·cart 는 현실 행동 가이드를 대체 행동으로 옮긴 항목 */
   ACTIONS: [
     { id: 'water', min: 3, weight: 1, types: ['delivery', 'cafe', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'] },
     { id: 'breathe', min: 2, weight: 1, types: ['delivery', 'shopping', 'cafe', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'] },
     { id: 'wash', min: 5, types: ['delivery', 'cafe', 'other'], buckets: ['night', 'morning'] },
     { id: 'fridge', min: 5, types: ['delivery', 'other'], buckets: ['night', 'afternoon', 'evening'] },
     { id: 'walk', min: 5, types: ['delivery', 'shopping', 'other'], buckets: ['morning', 'afternoon', 'evening'] },
-    { id: 'cart', min: 3, weight: 3, types: ['shopping'], buckets: ['night', 'morning', 'afternoon', 'evening'] },
+    { id: 'cart', min: 3, weight: 4, types: ['shopping', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'] },
     { id: 'list3', min: 5, types: ['shopping', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'] },
     { id: 'stretch', min: 5, types: ['shopping', 'cafe', 'other'], buckets: ['morning', 'afternoon', 'evening'] },
     { id: 'tea', min: 4, types: ['delivery', 'cafe'], buckets: ['night', 'morning', 'evening'] },
@@ -2443,8 +2894,17 @@ var IB_DATA = {
     { id: 'hello', min: 5, types: ['shopping', 'cafe', 'other'], buckets: ['night', 'afternoon', 'evening'] },
     { id: 'quest', min: 5, types: ['delivery', 'shopping', 'other'], buckets: ['night', 'afternoon', 'evening'] },
     { id: 'lie', min: 2, types: ['delivery', 'shopping', 'cafe', 'other'], buckets: ['night'] },
-    { id: 'eggrice', min: 5, types: ['delivery'], buckets: ['afternoon', 'evening'] }
-  ]
+    { id: 'eggrice', min: 5, types: ['delivery'], buckets: ['afternoon', 'evening'] },
+    { id: 'hunger10', min: 10, weight: 5, types: ['delivery', 'cafe'], buckets: ['night', 'morning', 'afternoon', 'evening'] },
+    { id: 'smallswap', min: 5, weight: 4, types: ['delivery', 'shopping', 'cafe', 'other'], buckets: ['night', 'morning', 'afternoon', 'evening'] }
+  ],
+  /* 음성 명령 예시 — 현재 언어의 문장을 그대로 엔진 parseCommand 가 알아듣는다 */
+  VOICE_EXAMPLES: {
+    ko: ['야식 25000원 시작', '타이머 취소', '절약 기록 보기', '설정 열기', '전체 초기화'],
+    en: ['start delivery 25000', 'cancel timer', 'show savings', 'open settings', 'reset all'],
+    ja: ['夜食 25000ウォン スタート', 'タイマー中止', '貯金記録を見せて', '設定を開く', '全リセット'],
+    zh: ['夜宵 25000韩元 开始', '取消计时', '查看节省记录', '打开设置', '全部重置']
+  }
 };
 
 </script>
@@ -2734,10 +3194,183 @@ var IB_DATA = {
     };
   }
 
+  /* ── 최저시급 노동시간 환산 ─────────────────────────────── */
+  var WAGE_MIN = 100, WAGE_MAX = 1000000;
+
+  /* 금액(원)과 시급(원/시간) → 일해야 버는 시간. 분 단위 반올림, 1분 미만은 under1 */
+  function workTime(amount, hourlyWage) {
+    var a = Number(amount), w = Number(hourlyWage);
+    if (!isFinite(a) || a < 0) a = 0;
+    if (!isFinite(w) || w <= 0) {
+      return { ok: false, amount: a, wage: 0, minutes: 0, hours: 0, mins: 0, under1: false, hoursFloat: 0 };
+    }
+    var hf = a / w;
+    var minutes = Math.round(hf * 60);
+    if (minutes < 0) minutes = 0;
+    var under1 = minutes === 0 && a > 0;
+    return {
+      ok: true, amount: a, wage: w, minutes: minutes,
+      hours: Math.floor(minutes / 60), mins: minutes % 60,
+      under1: under1, hoursFloat: hf
+    };
+  }
+
+  /* 시급 직접 설정 검증 — 결과: { ok, value, reason } (ok|empty|invalid|negative|zero|small|big) */
+  function validateWage(v) {
+    if (v === '' || v === null || v === undefined || (typeof v === 'string' && v.trim() === '')) {
+      return { ok: false, value: 0, reason: 'empty' };
+    }
+    var raw = parseAmount(typeof v === 'string' ? v.trim() : v);
+    if (raw === null) return { ok: false, value: 0, reason: 'invalid' };
+    if (raw < 0) return { ok: false, value: 0, reason: 'negative' };
+    var n = Math.round(raw);
+    if (n === 0) return { ok: false, value: 0, reason: 'zero' };
+    if (n < WAGE_MIN) return { ok: false, value: n, reason: 'small' };
+    if (n > WAGE_MAX) return { ok: false, value: WAGE_MAX, reason: 'big' };
+    return { ok: true, value: n, reason: 'ok' };
+  }
+
+  /* ── 현실 행동 가이드 맞춤 선택 ────────────────────────── */
+  /* 유형이 맞고 금액 조건(minAmount)을 넘긴 가이드 가운데 시간대가 맞는 것을
+     앞세워 최대 2개 고른다. 결과: { type, bucket, list: [guideId, ...] } */
+  function recommendGuides(type, hour, amount, guides) {
+    var t = has(TYPES, type) ? type : 'other';
+    var bucket = timeBucket(hour);
+    var a = Number(amount);
+    if (!isFinite(a) || a < 0) a = 0;
+    var list = Array.isArray(guides) ? guides : [];
+    var scored = [];
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i];
+      if (!isObj(g) || typeof g.id !== 'string') continue;
+      if (!has(g.types, t)) continue;
+      var minA = Number(g.minAmount);
+      if (!isFinite(minA) || minA < 0) minA = 0;
+      if (a < minA) continue;
+      scored.push({ id: g.id, score: has(g.buckets, bucket) ? 1 : 0, idx: i });
+    }
+    scored.sort(function (x, y) { return (y.score - x.score) || (x.idx - y.idx); });
+    var out = [];
+    for (var j = 0; j < scored.length && out.length < 2; j++) out.push(scored[j].id);
+    return { type: t, bucket: bucket, list: out };
+  }
+
+  /* ── 음성·명령 파서 ─────────────────────────────────────── */
+  /* 타이머 시작/취소, 유형·금액 선택, 화면 이동, 설정 열기, 초기화, 참았다/결제.
+     한국어·영어·일본어·중국어 별칭을 모두 알아듣는다. DOM·저장소에 의존하지 않는다. */
+  var CMD = {
+    yes: ['확인', '예', '네', '응', '맞아', '맞아요', '좋아', '좋아요', '그래', '실행', '해', 'yes', 'y', 'ok', 'okay', 'confirm', 'sure', 'はい', 'うん', 'いいよ', '確認', '好的', '确定', '是', '对', '好', '执行'],
+    no: ['아니', '아니야', '아뇨', 'no', 'n', 'nope', 'いいえ', 'いや', '不', '不用', '不要'],
+    reset: ['초기화', '전체초기화', '리셋', 'reset', 'resetall', 'wipe', 'リセット', '初期化', '重置', '清空', '初始化'],
+    start: ['시작', '스타트', '돌려', '돌려줘', '재생', 'start', 'begin', 'スタート', '開始', 'はじめる', '始めて', '开始', '开始计时', '开始吧'],
+    again: ['다시', '다시하기', '다시도전', '한번더', '처음부터', 'again', 'tryagain', 'もう一度', '最初から', 'やり直し', '再来', '重新', '重来', '返回设置'],
+    settings: ['설정', '화면설정', 'settings', 'setting', '設定', '设置'],
+    resist: ['참았다', '참았어', '참았습니다', '참을래', '절약했어', '절약성공', '저항성공', 'resist', 'iresisted', 'resisted', 'ididntbuy', '耐えた', '我忍住了', '我忍了', '忍住了', '不买了', '没买'],
+    spend: ['결제하기', '그래도결제', '결제했어', '결제', '샀어', '샀다', '지른다', '구매하기', 'spend', 'spent', 'buyit', 'ibought', 'bought', 'purchase', 'pay', '買った', '買う', '購入', '买了', '购买', '下单', '支付'],
+    savings: ['절약기록', '절약내역', '기록보기', '기록', '내역', 'savings', 'records', 'history', 'record', 'savedlist', '貯金記録', '節約記録', '記録', '节省记录', '省钱记录', '记录', '明细'],
+    guide: ['기준', '도구', '가이드', '안내', '도움말', 'guide', 'tools', 'tool', 'info', 'help', '使い方', 'ガイド', '基準', 'ツール', '指南', '说明', '工具', '基准'],
+    breaker: ['브레이커', '홈', '메인', 'breaker', 'home', 'main', 'ホーム', 'ブレーカー', '主页', '首页', '主界面'],
+    cancel: ['취소', '그만', '그만두기', '그만둬', '돌아가기', '돌아가', '중지', '정지', '멈춰', '멈춤', 'cancel', 'stop', 'quit', 'やめる', '中止', 'キャンセル', '取消', '停止', '算了'],
+    types: {
+      delivery: ['야식', '배달', '배달음식', '치킨', '야식배달', 'delivery', 'deliveryfood', 'nightfood', 'latenightfood', 'food', 'デリバリー', '出前', '夜食', '配達', '外卖', '夜宵', '宵夜', '点外卖', '外送'],
+      shopping: ['쇼핑', '충동구매', '장바구니', '쇼핑충동구매', 'shopping', 'cart', 'impulsebuy', 'impulse', '買い物', 'ショッピング', '衝動買い', 'カート', '购物', '冲动消费', '购物车', '剁手'],
+      cafe: ['카페', '간식', '커피', '디저트', '카페간식', 'cafe', 'coffee', 'snack', 'dessert', 'カフェ', 'コーヒー', '間食', 'おやつ', 'スナック', '咖啡', '零食', '奶茶', '甜点'],
+      other: ['기타', '그밖', '그외', 'other', 'misc', 'その他', '其他', '其它']
+    }
+  };
+  /* 띄어쓰기 없이 붙여 쓴 한국어 금액 단위 */
+  var KO_AMOUNT_WORDS = [
+    ['이만오천원', 25000], ['만오천원', 15000], ['십만원', 100000], ['오만원', 50000], ['오천원', 5000], ['만원', 10000]
+  ];
+  /* 숫자 바로 뒤에 오면 금액이 아닌 시간·개수 단위 ("60초 시작"의 60 등) */
+  var NOT_MONEY_UNIT = /^(초|분|시간|번|개|일|주|달|개월|년|시|명|회|sec|second|seconds|min|mins|minute|minutes|hour|hours|hr|hrs|day|days|week|weeks|month|months|year|years|times|分|時間|秒|次|回|分钟|小时|天|个)/;
+
+  function cmdNorm(raw) {
+    var s = String(raw == null ? '' : raw);
+    try { s = s.normalize('NFKC'); } catch (e) {}
+    return s.toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/[\s\u3000]+/g, ' ').trim();
+  }
+  function cmdCompact(s) {
+    return s.replace(/[\s.,!?;:'"“”‘’()\[\]{}<>·・~…—–\-_\/\\|]/g, '');
+  }
+  function hasAny(c, arr) {
+    for (var i = 0; i < arr.length; i++) if (c.indexOf(arr[i]) >= 0) return true;
+    return false;
+  }
+  function detectTypeCmd(c) {
+    var order = ['delivery', 'shopping', 'cafe', 'other'];
+    for (var i = 0; i < order.length; i++) if (hasAny(c, CMD.types[order[i]])) return order[i];
+    return null;
+  }
+  /* 금액 추출: "1만5천원" "25000원" "금액 30000" "만원" "start delivery 25000" 등.
+     결과: { value: 숫자|null, err: ''|validateAmount reason } */
+  function parseAmountCmd(sp, c) {
+    var m, n = null;
+    if ((m = /(\d+(?:\.\d+)?)\s*만\s*(?:(\d+(?:\.\d+)?)\s*천)?/.exec(sp))) {
+      n = parseFloat(m[1]) * 10000 + (m[2] ? parseFloat(m[2]) * 1000 : 0);
+    } else if ((m = /(\d+(?:\.\d+)?)\s*천\s*(?:원|won|krw|ウォン)?/.exec(sp))) {
+      n = parseFloat(m[1]) * 1000;
+    } else if ((m = /(\d+(?:\.\d+)?)\s*(?:k|thousand)\b/.exec(sp))) {
+      n = parseFloat(m[1]) * 1000;
+    } else {
+      for (var w = 0; w < KO_AMOUNT_WORDS.length; w++) {
+        if (c.indexOf(KO_AMOUNT_WORDS[w][0]) >= 0) { n = KO_AMOUNT_WORDS[w][1]; break; }
+      }
+    }
+    if (n === null) {
+      var re = /\d[\d,]*(?:\.\d+)?/g, dm;
+      while ((dm = re.exec(sp))) {
+        var after = sp.slice(dm.index + dm[0].length).replace(/^\s+/, '');
+        if (NOT_MONEY_UNIT.test(after)) continue;
+        n = parseFloat(dm[0].replace(/,/g, ''));
+        break;
+      }
+    }
+    if (n === null || !isFinite(n)) return { value: null, err: '' };
+    var va = validateAmount(n);
+    if (!va.ok) return { value: null, err: va.reason };
+    return { value: va.value, err: '' };
+  }
+
+  /* 결과: { ok, intent, type, amount, amountErr, tab, raw }
+     intent: start | cancel | again | select | tab | settings | reset | confirm | resist | spend | unknown */
+  function parseCommand(raw) {
+    var sp = cmdNorm(raw);
+    var c = cmdCompact(sp);
+    var res = { ok: false, intent: 'unknown', type: null, amount: null, amountErr: '', tab: '', raw: sp };
+    if (!c) return res;
+
+    var amt = parseAmountCmd(sp, c);
+    res.type = detectTypeCmd(c);
+    if (amt.value !== null) res.amount = amt.value;
+    if (amt.err) res.amountErr = amt.err;
+
+    var i;
+    for (i = 0; i < CMD.yes.length; i++) {
+      if (c === CMD.yes[i]) { res.ok = true; res.intent = 'confirm'; return res; }
+    }
+    for (i = 0; i < CMD.no.length; i++) {
+      if (c === CMD.no[i]) { res.ok = true; res.intent = 'cancel'; return res; }
+    }
+    if (hasAny(c, CMD.reset)) { res.ok = true; res.intent = 'reset'; return res; }
+    if (hasAny(c, CMD.start)) { res.ok = true; res.intent = 'start'; return res; }
+    if (hasAny(c, CMD.again)) { res.ok = true; res.intent = 'again'; return res; }
+    if (hasAny(c, CMD.settings)) { res.ok = true; res.intent = 'settings'; return res; }
+    if (hasAny(c, CMD.resist)) { res.ok = true; res.intent = 'resist'; return res; }
+    if (hasAny(c, CMD.spend)) { res.ok = true; res.intent = 'spend'; return res; }
+    if (hasAny(c, CMD.savings)) { res.ok = true; res.intent = 'tab'; res.tab = 'savings'; return res; }
+    if (hasAny(c, CMD.guide)) { res.ok = true; res.intent = 'tab'; res.tab = 'guide'; return res; }
+    if (hasAny(c, CMD.breaker)) { res.ok = true; res.intent = 'tab'; res.tab = 'breaker'; return res; }
+    if (hasAny(c, CMD.cancel)) { res.ok = true; res.intent = 'cancel'; return res; }
+    if (res.type || res.amount !== null || res.amountErr) { res.ok = true; res.intent = 'select'; return res; }
+    return res;
+  }
+
   return {
     BREAKER_SECONDS: BREAKER_SECONDS,
     MIN_AMOUNT: MIN_AMOUNT, MAX_AMOUNT: MAX_AMOUNT,
     MAX_RECORDS: MAX_RECORDS, GOAL_NAME_MAX: GOAL_NAME_MAX,
+    WAGE_MIN: WAGE_MIN, WAGE_MAX: WAGE_MAX,
     TYPES: TYPES, OUTCOMES: OUTCOMES,
     DEFAULT_SETUP: DEFAULT_SETUP, DEFAULT_GOAL: DEFAULT_GOAL,
     parseAmount: parseAmount, validateAmount: validateAmount,
@@ -2745,11 +3378,14 @@ var IB_DATA = {
     timerState: timerState, questionIndex: questionIndex, breathPhase: breathPhase,
     timeBucket: timeBucket, recommendActions: recommendActions,
     normalizeRecord: normalizeRecord, normalizeRecords: normalizeRecords,
-    computeStats: computeStats, opportunities: opportunities, goalProgress: goalProgress
+    computeStats: computeStats, opportunities: opportunities, goalProgress: goalProgress,
+    workTime: workTime, validateWage: validateWage,
+    recommendGuides: recommendGuides, parseCommand: parseCommand
   };
 });
 
 </script>
+<script>window.__IB_MINI=false;</script>
 <script>
 /* ============================================================
    충동구매·야식 60초 브레이커 — 화면 동작
@@ -2763,9 +3399,11 @@ var IB_DATA = {
   var DATA = IB_DATA, E = IB_ENGINE;
   var IS_MINI = !!W.__IB_MINI;
   var LANGS = ['ko', 'en', 'ja', 'zh'];
-  var K_UI = 'ib.ui', K_SETUP = 'ib.setup', K_GOAL = 'ib.goal';
+  var K_UI = 'ib.ui', K_SETUP = 'ib.setup', K_GOAL = 'ib.goal', K_WAGE = 'ib.wage';
   var K_REC = 'ib.rec.', K_FAV = 'ib.fav.', K_TIMER = 'ib.timer', K_PENDING = 'ib.pending';
   var RING_C = 2 * Math.PI * 138;
+  var WAGE_DEFAULT = (DATA.WAGE && Number(DATA.WAGE.hourly)) || 10320;
+  var LANG_BCP = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
 
   var ACT_BY_ID = {};
   for (var ai = 0; ai < DATA.ACTIONS.length; ai++) ACT_BY_ID[DATA.ACTIONS[ai].id] = DATA.ACTIONS[ai];
@@ -2778,8 +3416,10 @@ var IB_DATA = {
     timer: null, pending: null, lastDecision: null, recActionId: null,
     tickId: null,
     stats: null,
+    wage: null, listening: false,
     toastTimer: null, undoTimer: null, undo: null
   };
+  var voice = { supported: false, SR: null, rec: null, ctx: 'bar' };
 
   function $(id) { return D.getElementById(id); }
   function esc(s) {
@@ -2896,16 +3536,51 @@ var IB_DATA = {
     }, 1000);
   }
 
-  function closeModal() { $('modal').hidden = true; }
+  function closeModal() { stopVoice(); $('modal').hidden = true; }
   function confirmSheet(title, body, yesLabel, onYes) {
     $('modalTitle').textContent = title;
     $('modalBody').innerHTML =
       '<p>' + esc(body) + '</p>' +
       '<div class="mbtns"><button type="button" class="btn ghost" id="cfNo">' + esc(T('tool.resetNo')) + '</button>' +
-      '<button type="button" class="btn danger" id="cfYes">' + esc(yesLabel) + '</button></div>';
+      '<button type="button" class="btn danger" id="cfYes">' + esc(yesLabel) + '</button></div>' +
+      '<button type="button" class="btn ghost cfvoice" id="cfVoice">' + MIC_SVG + '<span>' + esc(T('voice.answerBtn')) + '</span></button>' +
+      '<p class="help cfvstate" id="cfvState" hidden></p>' +
+      '<div class="cfvbox" id="cfvBox" hidden><div class="cmdrow">' +
+      '<input type="text" id="cfvIn" maxlength="60" autocomplete="off" enterkeyhint="go" placeholder="' + esc(T('voice.answerPh')) + '" aria-label="' + esc(T('voice.answerPh')) + '">' +
+      '<button type="button" class="btn primary" id="cfvGo">' + esc(T('voice.run')) + '</button>' +
+      '</div></div>';
     $('modal').hidden = false;
     $('cfNo').addEventListener('click', closeModal);
     $('cfYes').addEventListener('click', function () { closeModal(); if (onYes) onYes(); });
+    $('cfVoice').addEventListener('click', answerByVoice);
+    $('cfvGo').addEventListener('click', submitModalAnswer);
+    $('cfvIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitModalAnswer(); } });
+  }
+  function submitModalAnswer() {
+    var el = $('cfvIn');
+    if (!el) return;
+    var v = el.value;
+    el.value = '';
+    if (!v.trim()) return;
+    runVoiceCommand(v, false);
+  }
+  function answerByVoice() {
+    if (voice.supported) {
+      var st = $('cfvState');
+      if (st) { st.hidden = false; st.textContent = T('voice.listeningNow'); }
+      startVoice('modal');
+    } else {
+      var box = $('cfvBox');
+      if (box) box.hidden = false;
+      try { $('cfvIn').focus(); } catch (e) {}
+    }
+  }
+  function showModalFallback(stateKey) {
+    var box = $('cfvBox');
+    if (box) box.hidden = false;
+    var st = $('cfvState');
+    if (st) { st.hidden = false; st.textContent = T(stateKey || 'voice.needYesNo'); }
+    try { if ($('cfvIn')) $('cfvIn').focus(); } catch (e) {}
   }
 
   /* ── 복사 (PU.copy 3단계 폴백) ── */
@@ -2969,6 +3644,74 @@ var IB_DATA = {
 
   /* ── 인라인 SVG ── */
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z" fill="currentColor"/></svg>';
+  var MIC_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/></svg>';
+
+  /* ── 노동시간 환산 (최저시급 10,320원 · 시급 직접 설정) ── */
+  function currentWageHourly() {
+    var w = Number(state.wage);
+    if (state.wage !== null && isFinite(w) && w >= E.WAGE_MIN && w <= E.WAGE_MAX) return Math.round(w);
+    return WAGE_DEFAULT;
+  }
+  function wageSentence(amount) {
+    var hourly = currentWageHourly();
+    var wt = E.workTime(amount, hourly);
+    return T('work.timer', {
+      dur: fmtDur(wt),
+      label: state.wage !== null ? T('work.customLabel') : T('work.minLabel'),
+      wage: fmtWon(hourly)
+    });
+  }
+  function fmtDur(wt) {
+    if (!wt || !wt.ok) return '';
+    if (wt.under1) return T('fmt.under');
+    if (wt.hours > 0 && wt.mins > 0) return T('fmt.h', { h: wt.hours, m: wt.mins });
+    if (wt.hours > 0) return T('fmt.h0', { h: wt.hours });
+    return T('fmt.m', { m: wt.mins });
+  }
+  function updateWork() {
+    var main = $('workMain');
+    if (!main) return;
+    var va = E.validateAmount($('inAmount').value);
+    main.textContent = va.ok ? wageSentence(va.value) : T('work.empty');
+    $('workSrc').textContent = state.wage !== null ? T('work.srcCustom') : T('work.src');
+    if ($('wageBox').hidden) $('inWage').value = String(currentWageHourly());
+  }
+  function toggleWageBox() {
+    var box = $('wageBox');
+    var show = box.hidden;
+    box.hidden = !show;
+    $('btnWage').setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show) {
+      $('inWage').value = String(currentWageHourly());
+      $('wageErr').hidden = true;
+    }
+  }
+  function saveWage() {
+    var v = E.validateWage($('inWage').value);
+    if (!v.ok) {
+      var msg = T('work.wageBad');
+      $('wageErr').textContent = msg;
+      $('wageErr').hidden = false;
+      toast(msg);
+      return;
+    }
+    state.wage = v.value;
+    write(K_WAGE, { hourly: v.value });
+    $('wageErr').hidden = true;
+    $('wageBox').hidden = true;
+    $('btnWage').setAttribute('aria-expanded', 'false');
+    updateWork();
+    toast(T('work.wageSaved', { wage: fmtWon(v.value) }));
+  }
+  function resetWage() {
+    state.wage = null;
+    drop(K_WAGE);
+    $('wageErr').hidden = true;
+    $('wageBox').hidden = true;
+    $('btnWage').setAttribute('aria-expanded', 'false');
+    updateWork();
+    toast(T('work.wageReset'));
+  }
 
   /* ── 설정 화면 ── */
   function markQuick() {
@@ -2998,6 +3741,7 @@ var IB_DATA = {
     markType();
     $('inAmount').value = String(state.setup.amount);
     renderQuickRow();
+    updateWork();
   }
   function setType(t) {
     if (E.TYPES.indexOf(t) < 0) return;
@@ -3017,6 +3761,7 @@ var IB_DATA = {
     } else {
       markQuick();
     }
+    updateWork();
   }
   function setQuickAmount(v) {
     var va = E.validateAmount(v);
@@ -3026,6 +3771,7 @@ var IB_DATA = {
     saveSetup();
     markQuick();
     clearAmountError();
+    updateWork();
   }
 
   /* ── 타이머 ── */
@@ -3058,6 +3804,7 @@ var IB_DATA = {
     for (var i = 0; i < 3; i++) dots += '<span class="qdot' + (i === 0 ? ' on' : '') + '"></span>';
     $('qDots').innerHTML = dots;
     $('timerMeta').textContent = T('timer.meta', { type: typeLabel(tm.type), amount: fmtWon(tm.amount) });
+    $('timerWork').textContent = wageSentence(tm.amount);
     var ring = $('ringProgress');
     ring.setAttribute('stroke-dasharray', String(RING_C));
     ring.setAttribute('stroke-dashoffset', '0');
@@ -3129,10 +3876,22 @@ var IB_DATA = {
     var p = state.pending;
     if (!p) return;
     $('doneSub').textContent = T('done.sub', { type: typeLabel(p.type), amount: fmtWon(p.amount) });
-    var rec = E.recommendActions(p.type, new Date().getHours(), DATA.ACTIONS);
+    $('doneWork').textContent = T('work.done', { dur: fmtDur(E.workTime(p.amount, currentWageHourly())) });
+    var hour = new Date().getHours();
+    var rec = E.recommendActions(p.type, hour, DATA.ACTIONS);
     state.recActionId = rec.list[0] || null;
     $('altSub').textContent = T('done.recContext', { type: T('type.' + rec.type), time: T('bucket.' + rec.bucket) });
     renderAltList(rec.list);
+    /* 현실 행동 가이드 — AI 맞춤 대체 행동과 함께 상황에 맞는 것만 표시 */
+    var rg = E.recommendGuides(p.type, hour, p.amount, DATA.GUIDES);
+    $('realSub').textContent = T('real.match', { type: typeLabel(rg.type), time: T('bucket.' + rg.bucket), amount: fmtWon(p.amount) });
+    var rHtml = '';
+    for (var gi = 0; gi < rg.list.length; gi++) {
+      var gid = rg.list[gi];
+      rHtml += '<div class="real-item" data-gid="' + esc(gid) + '"><b>' + esc(T('real.' + gid + 'T')) + '</b><p>' + esc(T('real.' + gid + 'B')) + '</p></div>';
+    }
+    $('realList').innerHTML = rHtml;
+    $('realCard').hidden = !rHtml;
   }
   function toggleFav(id) {
     if (!ACT_BY_ID[id]) return;
@@ -3191,17 +3950,25 @@ var IB_DATA = {
     if (!d || !d.record) { state.view = 'setup'; showView(); return; }
     var rec = d.record;
     var stats = E.computeStats(recList(), Date.now());
+    var durTxt = fmtDur(E.workTime(rec.amount, currentWageHourly()));
+    var hour = new Date().getHours();
+    var rg = E.recommendGuides(rec.type, hour, rec.amount, DATA.GUIDES);
+    var savedGid = rg.list[0] || null;
+    var spentGid = rg.list.indexOf('swap') >= 0 ? 'swap' : (rg.list[0] || null);
     var html = '';
     if (d.outcome === 'saved') {
       var oppsAmt = E.opportunities(rec.amount, DATA.OPPS);
       var first = oppsAmt[0];
       var itemTxt = first ? (T('opp.' + first.id + '.n') + ' ' + oppValText(first)) : '';
       var altTxt = '';
-      if (d.actionId && ACT_BY_ID[d.actionId]) altTxt = actionText(d.actionId, 't') + ' — ' + actionText(d.actionId, 'r');      html = '<div class="result-card saved" id="resCard">' +
+      if (d.actionId && ACT_BY_ID[d.actionId]) altTxt = actionText(d.actionId, 't') + ' — ' + actionText(d.actionId, 'r');
+      html = '<div class="result-card saved" id="resCard">' +
         '<span class="result-badge" id="resBadge">' + esc(T('result.savedKicker')) + '</span>' +
         '<h2 class="result-title" id="resTitle">' + esc(T('result.savedTitle', { amount: fmtWon(rec.amount) })) + '</h2>' +
         '<p class="result-sub" id="resSub">' + esc(T('result.savedSub', { total: fmtWon(stats.totalSaved) })) + '</p>' +
         (itemTxt ? '<div class="result-box" id="resOpp"><b>' + esc(T('save.oppTitle')) + '</b><p>' + esc(T('result.savedOpp', { item: itemTxt })) + '</p></div>' : '') +
+        '<div class="result-box" id="resWork"><b>' + esc(T('work.savedTitle')) + '</b><p>' + esc(T('work.saved', { dur: durTxt })) + '</p></div>' +
+        (savedGid ? '<div class="result-box" id="resReal"><b>' + esc(T('real.resultTitle')) + '</b><p>' + esc(T('real.' + savedGid + 'B')) + '</p></div>' : '') +
         (altTxt ? '<div class="result-box" id="resAlt"><b>' + esc(T('done.recTitle')) + '</b><p>' + esc(T('result.savedAlt', { action: actionText(d.actionId, 't') })) + ' — ' + esc(actionText(d.actionId, 'r')) + '</p></div>' : '') +
         '<div class="result-actions">' +
         '<button type="button" class="btn primary big" id="btnResGo">' + esc(T('result.savedGo')) + '</button>' +
@@ -3212,6 +3979,8 @@ var IB_DATA = {
         '<span class="result-badge" id="resBadge">' + esc(T('result.spentKicker')) + '</span>' +
         '<h2 class="result-title" id="resTitle">' + esc(T('result.spentTitle')) + '</h2>' +
         '<p class="result-sub" id="resSub">' + esc(T('result.spentSub')) + '</p>' +
+        '<div class="result-box" id="resWork"><b>' + esc(T('work.savedTitle')) + '</b><p>' + esc(T('work.spent', { dur: durTxt })) + '</p></div>' +
+        (spentGid ? '<div class="result-box" id="resReal"><b>' + esc(T('real.resultTitle')) + '</b><p>' + esc(T('real.' + spentGid + 'B')) + '</p></div>' : '') +
         '<div class="result-box" id="resTip"><b>' + esc(T('guide.oppT')) + '</b><p>' + esc(T('result.spentTip')) + '</p></div>' +
         '<div class="result-actions">' +
         '<button type="button" class="btn primary big" id="btnResGo">' + esc(T('result.spentGo')) + '</button>' +
@@ -3418,6 +4187,7 @@ var IB_DATA = {
     lines.push(T('copy.total', { total: fmtWon(stats.totalSaved), count: stats.savedCount, streak: stats.streak }));
     lines.push(T('copy.monthly', { month: fmtWon(stats.monthly), year: fmtWon(stats.annual) }));
     if (stats.totalSaved > 0) {
+      lines.push(T('work.copy', { total: fmtWon(stats.totalSaved), dur: fmtDur(E.workTime(stats.totalSaved, currentWageHourly())) }));
       var opps = E.opportunities(stats.totalSaved, DATA.OPPS).slice(0, 4);
       var items = [];
       for (var i = 0; i < opps.length; i++) items.push(T('opp.' + opps[i].id + '.n') + ' ' + oppValText(opps[i]));
@@ -3465,6 +4235,7 @@ var IB_DATA = {
       exported: new Date().toISOString(),
       setup: { type: state.setup.type, amount: state.setup.amount },
       goal: { preset: state.goal.preset, name: state.goal.name, amount: state.goal.amount },
+      wageHourly: state.wage,
       favorites: favs,
       records: E.normalizeRecords(recList())
     };
@@ -3481,6 +4252,9 @@ var IB_DATA = {
     var g = E.normalizeGoal(data.goal);
     if (!(g.amount > 0)) g = { preset: DATA.DEFAULT_GOAL.preset, name: DATA.DEFAULT_GOAL.name, amount: DATA.DEFAULT_GOAL.amount };
     state.goal = g;
+    var wv = E.validateWage(data.wageHourly);
+    if (wv.ok) { state.wage = wv.value; write(K_WAGE, { hourly: wv.value }); }
+    else if (data.wageHourly === null || data.wageHourly === undefined) { state.wage = null; drop(K_WAGE); }
     // 기존 기록·즐겨찾기 키 삭제 후 백업 내용으로 다시 쓴다
     try {
       for (var i = localStorage.length - 1; i >= 0; i--) {
@@ -3527,6 +4301,7 @@ var IB_DATA = {
     var prev = {
       setup: clone(state.setup), goal: clone(state.goal),
       records: clone(state.records) || {}, fav: clone(state.fav) || {},
+      wage: state.wage,
       timer: clone(state.timer), pending: clone(state.pending),
       lastDecision: clone(state.lastDecision), recActionId: state.recActionId,
       view: state.view, tab: state.tab
@@ -3536,6 +4311,7 @@ var IB_DATA = {
     write(K_UI, keep);
     state.setup = { type: DATA.DEFAULT_SETUP.type, amount: DATA.DEFAULT_SETUP.amount };
     state.goal = { preset: DATA.DEFAULT_GOAL.preset, name: DATA.DEFAULT_GOAL.name, amount: DATA.DEFAULT_GOAL.amount };
+    state.wage = null;
     state.records = {}; state.fav = {};
     state.timer = null; state.pending = null; state.lastDecision = null;
     state.view = 'setup';
@@ -3546,6 +4322,8 @@ var IB_DATA = {
     showUndo(T('tool.undoTxt'), function () {
       state.setup = prev.setup; state.goal = prev.goal;
       state.records = prev.records; state.fav = prev.fav;
+      state.wage = prev.wage;
+      if (state.wage !== null) write(K_WAGE, { hourly: state.wage });
       state.lastDecision = prev.lastDecision; state.recActionId = prev.recActionId;
       saveSetup(); saveGoal();
       for (var id in state.records) if (Object.prototype.hasOwnProperty.call(state.records, id)) write(K_REC + id, state.records[id]);
@@ -3565,6 +4343,212 @@ var IB_DATA = {
       go(prev.tab === 'savings' || prev.tab === 'guide' ? prev.tab : 'breaker');
       toast(T('tool.restored'));
     });
+  }
+
+  /* ── 음성 명령 (Web Speech API + 미지원 환경 자동 폴백) ── */
+  function initVoice() {
+    var SR = null;
+    try { SR = W.SpeechRecognition || W.webkitSpeechRecognition || null; } catch (e) { SR = null; }
+    voice.SR = SR;
+    /* 미니앱(앱 안 브라우저)은 마이크를 쓸 수 없으므로 항상 입력 폴백으로 간다 */
+    voice.supported = !IS_MINI && typeof SR === 'function';
+    updateMic();
+  }
+  function updateMic() {
+    var b = $('btnMic');
+    if (!b) return;
+    b.classList.toggle('listening', !!state.listening);
+    b.setAttribute('aria-pressed', state.listening ? 'true' : 'false');
+    b.setAttribute('aria-label', state.listening ? T('voice.micStop') : T('voice.micAria'));
+  }
+  function openVoiceHelp() {
+    var help = $('voiceHelp');
+    if (!help) return;
+    help.hidden = false;
+    var env = $('voiceEnv');
+    if (env) {
+      env.hidden = false;
+      env.textContent = voice.supported ? T('voice.envWeb') : T('voice.envFallback');
+    }
+    renderVoiceChips();
+  }
+  function renderVoiceChips() {
+    var box = $('cmdChips');
+    if (!box) return;
+    var arr = (DATA.VOICE_EXAMPLES && (DATA.VOICE_EXAMPLES[state.lang] || DATA.VOICE_EXAMPLES.ko)) || [];
+    var html = '';
+    for (var i = 0; i < arr.length; i++) {
+      html += '<button type="button" class="chip" data-cmd="' + esc(arr[i]) + '">' + esc(arr[i]) + '</button>';
+    }
+    box.innerHTML = html;
+  }
+  function syncVoiceText() {
+    var help = $('voiceHelp');
+    if (help && !help.hidden) openVoiceHelp();
+    updateMic();
+  }
+  function stopVoice() {
+    state.listening = false;
+    if (voice.rec) {
+      try { voice.rec.onend = null; voice.rec.onerror = null; voice.rec.onresult = null; voice.rec.stop(); } catch (e) {}
+      voice.rec = null;
+    }
+    updateMic();
+    var st = $('cfvState');
+    if (st) { st.hidden = true; st.textContent = ''; }
+  }
+  function startVoice(ctx) {
+    voice.ctx = ctx || 'bar';
+    var Ctor = voice.SR;
+    if (!voice.supported || !Ctor) {
+      openVoiceHelp();
+      try { $('cmdIn').focus(); } catch (e) {}
+      return false;
+    }
+    if (state.listening) stopVoice();
+    try {
+      var rec = new Ctor();
+      rec.lang = LANG_BCP[state.lang] || 'ko-KR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+      rec.continuous = false;
+      rec.onresult = function (ev) {
+        var txt = '';
+        try { txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || ''; } catch (e) {}
+        var wasModal = voice.ctx === 'modal';
+        stopVoice();
+        if (txt) runVoiceCommand(txt, true);
+        else if (wasModal) showModalFallback('voice.errNoSpeech');
+      };
+      rec.onerror = function (ev) {
+        var code = ev && ev.error;
+        var wasModal = voice.ctx === 'modal';
+        stopVoice();
+        if (code === 'aborted') return;
+        if (code === 'not-allowed' || code === 'service-not-allowed') toast(T('voice.errNotAllowed'));
+        else if (code === 'no-speech') toast(T('voice.errNoSpeech'));
+        else toast(T('voice.errFailed'));
+        openVoiceHelp();
+        if (wasModal) showModalFallback('voice.needYesNo');
+        else { try { $('cmdIn').focus(); } catch (e) {} }
+      };
+      rec.onend = function () { if (state.listening) stopVoice(); };
+      voice.rec = rec;
+      state.listening = true;
+      updateMic();
+      rec.start();
+      return true;
+    } catch (e) {
+      stopVoice();
+      toast(T('voice.errFailed'));
+      openVoiceHelp();
+      if (voice.ctx === 'modal') showModalFallback('voice.needYesNo');
+      else { try { $('cmdIn').focus(); } catch (e2) {} }
+      return false;
+    }
+  }
+  function toggleMic() {
+    openVoiceHelp();
+    if (!voice.supported) {
+      toast(T('voice.fallbackToast'));
+      try { $('cmdIn').focus(); } catch (e) {}
+      return;
+    }
+    if (state.listening) stopVoice();
+    else startVoice('bar');
+  }
+  function runTypedCommand() {
+    var el = $('cmdIn');
+    if (!el) return;
+    var v = el.value;
+    if (!v.trim()) { openVoiceHelp(); try { el.focus(); } catch (e) {} return; }
+    el.value = '';
+    runVoiceCommand(v, false);
+  }
+  /* 명령 적용 — 유형·금액을 설정한다. 금액 오류가 있으면 토스트로 알리고 false */
+  function applyVoiceSelection(res) {
+    if (res.amountErr) { showAmountError(res.amountErr); return false; }
+    var applied = false;
+    if (res.type) { setType(res.type); applied = true; }
+    if (res.amount !== null) { setQuickAmount(res.amount); applied = true; }
+    if (applied) toast(T('voice.setupDone', { type: typeLabel(state.setup.type), amount: fmtWon(state.setup.amount) }));
+    return true;
+  }
+  function runVoiceCommand(raw, fromMic) {
+    var text = String(raw == null ? '' : raw).trim();
+    if (!text) return;
+    var heard = $('voiceHeard');
+    if (heard) { heard.hidden = false; heard.textContent = T(fromMic ? 'voice.heard' : 'voice.typed', { text: text }); }
+    var res = E.parseCommand(text);
+    var modalOpen = !$('modal').hidden;
+
+    /* 확인 모달이 열려 있으면 “확인/초기화” → 확인, “취소/아니” → 취소 */
+    if (modalOpen) {
+      if (res.ok && (res.intent === 'confirm' || res.intent === 'reset')) {
+        var y = $('cfYes');
+        if (y) y.click();
+        return;
+      }
+      if (res.ok && (res.intent === 'cancel' || res.intent === 'again')) {
+        var n = $('cfNo');
+        if (n) n.click();
+        return;
+      }
+      toast(T('voice.needYesNo'));
+      return;
+    }
+    if (!res.ok) { toast(T('voice.unknown', { text: text })); return; }
+
+    switch (res.intent) {
+      case 'start':
+        if (state.tab !== 'breaker') go('breaker');
+        if (state.view !== 'setup') resetToSetup();
+        if (applyVoiceSelection(res) !== false) {
+          startTimer();
+          if (state.view === 'timer') toast(T('voice.started'));
+        }
+        break;
+      case 'select':
+        if (state.tab !== 'breaker') go('breaker');
+        if (state.view !== 'setup') resetToSetup();
+        applyVoiceSelection(res);
+        break;
+      case 'cancel':
+        if (state.view === 'timer' && state.timer) { cancelTimer(); toast(T('voice.stopped')); }
+        else toast(T('voice.nothingCancel'));
+        break;
+      case 'tab':
+        go(res.tab === 'savings' ? 'savings' : (res.tab === 'guide' ? 'guide' : 'breaker'));
+        if (state.tab === 'savings') renderSavings();
+        scrollTop();
+        toast(T('voice.moved'));
+        break;
+      case 'settings':
+        if (W.PU && typeof W.PU.open === 'function') W.PU.open();
+        else { var b = D.querySelector('#puBar .pu-main'); if (b) b.click(); }
+        break;
+      case 'reset':
+        confirmSheet(T('tool.resetTitle'), T('tool.resetAsk'), T('tool.resetYes'), resetAll);
+        break;
+      case 'resist':
+        if (state.view === 'done' && state.pending) chooseOutcome('saved');
+        else toast(T('voice.needDone'));
+        break;
+      case 'spend':
+        if (state.view === 'done' && state.pending) chooseOutcome('spent');
+        else toast(T('voice.needDone'));
+        break;
+      case 'again':
+        if (state.view === 'done' || state.view === 'result') { resetToSetup(); toast(T('voice.resetSetup')); }
+        else if (state.view === 'timer' && state.timer) { cancelTimer(); toast(T('voice.stopped')); }
+        else toast(T('voice.nothingCancel'));
+        break;
+      case 'confirm':
+        toast(T('voice.needYesNo'));
+        break;
+      default:
+        toast(T('voice.unknown', { text: text }));
+    }
   }
 
   /* ── 화면 전환 ── */
@@ -3594,6 +4578,7 @@ var IB_DATA = {
     if (state.view === 'timer' && state.timer) renderTimerStatic();
     if (state.view === 'done' && state.pending) renderDone();
     if (state.view === 'result' && state.lastDecision) renderResult();
+    syncVoiceText();
   }
 
   /* ── 이벤트 ── */
@@ -3663,6 +4648,20 @@ var IB_DATA = {
     });
     $('btnReset').addEventListener('click', function () {
       confirmSheet(T('tool.resetTitle'), T('tool.resetAsk'), T('tool.resetYes'), resetAll);
+    });
+    /* 노동시간 환산 — 시급 변경 */
+    $('btnWage').addEventListener('click', toggleWageBox);
+    $('btnWageSave').addEventListener('click', saveWage);
+    $('btnWageReset').addEventListener('click', resetWage);
+    $('inWage').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveWage(); } });
+    /* 음성 명령 바 */
+    $('btnMic').addEventListener('click', toggleMic);
+    $('btnCmd').addEventListener('click', runTypedCommand);
+    $('cmdIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runTypedCommand(); } });
+    $('cmdIn').addEventListener('focus', openVoiceHelp);
+    $('cmdChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cmd]');
+      if (b) runVoiceCommand(b.getAttribute('data-cmd'), false);
     });
     $('modalX').addEventListener('click', closeModal);
     $('modalBg').addEventListener('click', closeModal);
@@ -3740,6 +4739,8 @@ var IB_DATA = {
     var g = read(K_GOAL, null);
     state.goal = isObj(g) ? E.normalizeGoal(g) : E.normalizeGoal(DATA.DEFAULT_GOAL);
     if (!(state.goal.amount > 0)) state.goal = E.normalizeGoal(DATA.DEFAULT_GOAL);
+    var w = read(K_WAGE, null);
+    state.wage = (isObj(w) && E.validateWage(w.hourly).ok) ? Math.round(Number(w.hourly)) : null;
     loadRecords();
     loadFav();
     restoreSession();
@@ -3751,6 +4752,7 @@ var IB_DATA = {
     D.documentElement.lang = state.lang;
     applyThemeColor();
     applyStatic();
+    initVoice();
     bind();
     renderAll();
     showView();
@@ -3788,10 +4790,9 @@ var IB_DATA = {
 })();
 
 </script>
-<script>window.__IB_MINI=false;</script>
 <!--PU-BODY-->
 <script id="pu-js">
-window.PU_CFG={"app": "ib", "asOf": "2026-12-18", "sepia": true, "hide": [], "note": {"ko": "이 도구는 참고용 자기 점검 도구이며 의학적·심리적 진단이나 치료가 아닙니다. 섭식장애, 충동조절의 어려움, 과도한 지출이나 채무로 큰 어려움이 있다면 혼자 참지 말고 의사나 전문 상담(정신건강복지센터·상담전화 등)과 이야기하세요. 절약 환산·기회비용 금액은 기준일 2026-12-18의 대략적인 가격·금리를 가정한 참고치이며 실제 가격·금리는 달라질 수 있습니다. 기록은 이 기기에만 저장됩니다. (기준일 2026-12-18)", "en": "This tool is a self-check aid for reference and is not medical or psychological diagnosis or treatment. If an eating disorder, difficulty with impulse control, or excessive spending or debt is causing you real distress, do not cope alone — talk to a doctor or a professional counselling service. The savings projection and opportunity-cost figures assume approximate prices and rates as of 2026-12-18 and may differ from actual prices and rates. Records stay on this device only. (As of 2026-12-18)", "ja": "このツールは参考用のセルフチェックであり、医学的・心理的な診断や治療ではありません。摂食障害、衝動コントロールの困難、過度な出費や借金で大きな悩みがある場合は、一人で抱えず医師や専門の相談窓口（精神健康福祉センター・相談電話など）に相談してください。節約換算・機会費用の金額は基準日 2026-12-18 のおおよその価格・金利を仮定した参考値であり、実際の価格・金利は異なる場合があります。記録はこの端末にのみ保存されます。（基準日 2026-12-18）", "zh": "本工具仅供自我检查参考，不构成医学或心理诊断、治疗。如有进食障碍、冲动控制困难、过度消费或债务带来的较大困扰，请不要独自硬撑，应咨询医生或专业机构（精神健康福利中心、心理咨询热线等）。省钱折算与机会成本金额是假设基准日 2026-12-18 的大致价格与利率得出的参考值，实际价格与利率可能不同。记录仅保存在本设备。（基准日 2026-12-18）"}};
+window.PU_CFG={"app": "ib", "asOf": "2026-12-18", "sepia": true, "hide": [], "note": {"ko": "이 도구는 참고용 자기 점검 도구이며 의학적·심리적 진단이나 치료가 아닙니다. 섭식장애, 충동조절의 어려움, 과도한 지출이나 채무로 큰 어려움이 있다면 혼자 참지 말고 의사나 전문 상담(정신건강복지센터·상담전화 등)과 이야기하세요. 절약 환산·기회비용 금액은 기준일 2026-12-18의 대략적인 가격·금리를 가정한 참고치이며 실제 가격·금리는 달라질 수 있습니다. 기록은 이 기기에만 저장됩니다. 음성 명령을 쓰면 브라우저의 음성 인식이 동작하며, 브라우저·운영체제에 따라 음성이 인식 서비스로 전달될 수 있습니다. 노동시간 환산은 2026년 대한민국 최저시급(시간급 10,320원, 고용노동부 고시 제2025-47호) 기준의 세전 단순 환산이며 직접 시급을 바꿀 수 있습니다.  (기준일 2026-12-18)", "en": "This tool is a self-check aid for reference and is not medical or psychological diagnosis or treatment. If an eating disorder, difficulty with impulse control, or excessive spending or debt is causing you real distress, do not cope alone — talk to a doctor or a professional counselling service. The savings projection and opportunity-cost figures assume approximate prices and rates as of 2026-12-18 and may differ from actual prices and rates. Records stay on this device only. Voice commands use the browser’s speech recognition, and depending on the browser and OS your speech may be sent to a recognition service. The work-time equivalent is a simple pre-tax conversion based on Korea’s 2026 minimum wage (₩10,320/hour, Ministry of Employment and Labor Notice No. 2025-47) and you can change the hourly wage yourself. (As of 2026-12-18)", "ja": "このツールは参考用のセルフチェックであり、医学的・心理的な診断や治療ではありません。摂食障害、衝動コントロールの困難、過度な出費や借金で大きな悩みがある場合は、一人で抱えず医師や専門の相談窓口（精神健康福祉センター・相談電話など）に相談してください。節約換算・機会費用の金額は基準日 2026-12-18 のおおよその価格・金利を仮定した参考値であり、実際の価格・金利は異なる場合があります。記録はこの端末にのみ保存されます。 音声コマンドを使うとブラウザの音声認識が動作し、ブラウザ・OSによっては音声が認識サービスに送られることがあります。労働時間換算は2026年の韓国最低賃金（時給10,320ウォン、雇用労働部告示第2025-47号）を基準にした税引前の単純換算で、時給は自分で変更できます。 （基準日 2026-12-18）", "zh": "本工具仅供自我检查参考，不构成医学或心理诊断、治疗。如有进食障碍、冲动控制困难、过度消费或债务带来的较大困扰，请不要独自硬撑，应咨询医生或专业机构（精神健康福利中心、心理咨询热线等）。省钱折算与机会成本金额是假设基准日 2026-12-18 的大致价格与利率得出的参考值，实际价格与利率可能不同。记录仅保存在本设备。 使用语音指令时浏览器的语音识别会运行，取决于浏览器·操作系统，语音可能被发送到识别服务。工时换算是按2026年韩国最低时薪（每小时10,320韩元，雇佣劳动部告示第2025-47号）计算的税前简单换算，时薪可以自行修改。 （基准日 2026-12-18）"}};
 /* ============================================================
    PU — 공통 하단 바 · ⚙️ 화면 설정 (테마 / 글자 크기 / 화면 여백 / 언어)
    · 테마·언어는 각 앱이 이미 쓰던 저장키와 함수를 그대로 위임한다(window.__PU_APP).
