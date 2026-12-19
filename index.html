@@ -669,6 +669,12 @@ input[type="number"]:focus, input[type="text"]:focus { border-color: var(--accen
 .modal-body .cfvbox .btn { width: auto; margin-top: 0; flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
 .cfvstate { margin: 6px 0 0; }
 
+/* ---------- 익명 의견 폼 (2026-12-19) ---------- */
+.feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 14px; text-align: center; }
+.feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line, #DDD); background: var(--panel, #FFF); color: var(--ink, #111); font: inherit; font-size: 13.5px; font-weight: 800; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.feedback .btn-feedback:active { transform: scale(.98); }
+.feedback-note { margin: 0; font-size: 11.5px; color: var(--muted, #8A8F9E); line-height: 1.55; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1426,6 +1432,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       </div>
     </section>
   </main>
+  <div class="feedback" id="feedbackBox">
+    <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSdfxjro05cbHJqHBK1w6yFQ7_iWZiVehn5hzbNJeBAfc1N_tw/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n-aria="feedback.aria"><span aria-hidden="true">💬</span><span data-i18n="feedback.btn">의견 보내기</span></a>
+    <p class="feedback-note" data-i18n="feedback.note">익명 Google 폼 · 로그인·이메일 수집 없음</p>
+  </div>
 </div>
 
 <div class="modal" id="modal" hidden>
@@ -1448,6 +1458,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 <script>
 var I18N = {};
 I18N.ko = {
+  feedback: { btn: '의견 보내기', note: '익명 Google 폼 · 로그인·이메일 수집 없음', aria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)' },
   meta: { title: '충동구매·야식 60초 브레이커' },
   brand: { title: '60초 브레이커', sub: '결제 직전 숨 고르기 · 절약 누적기' },
   navAria: '화면 탭',
@@ -1793,6 +1804,7 @@ I18N.ko = {
 };
 
 I18N.en = {
+  feedback: { btn: 'Send feedback', note: 'Anonymous Google Form · no login or email collected', aria: 'Send feedback through an anonymous Google Form (opens in a new tab)' },
   meta: { title: '60-Second Impulse Breaker' },
   brand: { title: '60-Second Breaker', sub: 'Pause before you pay · savings tracker' },
   navAria: 'Screen tabs',
@@ -2140,6 +2152,7 @@ I18N.en = {
 };
 
 I18N.ja = {
+  feedback: { btn: 'ご意見を送る', note: '匿名の Google フォーム · ログイン・メール収集なし', aria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）' },
   meta: { title: '衝動買い・夜食 60秒ブレーカー' },
   brand: { title: '60秒ブレーカー', sub: '支払う前のひと呼吸・節約トラッカー' },
   navAria: '画面タブ',
@@ -2487,6 +2500,7 @@ I18N.ja = {
 };
 
 I18N.zh = {
+  feedback: { btn: '发送意见', note: '匿名 Google 表单 · 不收集登录信息或邮箱', aria: '通过匿名 Google 表单发送意见（在新标签页打开）' },
   meta: { title: '冲动消费·夜宵 60秒断路器' },
   brand: { title: '60秒断路器', sub: '付款前深呼吸 · 省钱累计器' },
   navAria: '界面标签',
