@@ -413,6 +413,7 @@ input[type="number"]:focus, input[type="text"]:focus { border-color: var(--accen
 }
 .result-box b { display: block; font-size: 12px; font-weight: 900; color: var(--accent); margin-bottom: 3px; }
 .result-box p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink2); word-break: keep-all; overflow-wrap: anywhere; }
+.cheer { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--accent-soft); color: var(--ink); font-size: 13.5px; line-height: 1.6; font-weight: 600; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 .result-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 
 /* ── 절약 기록 탭 ── */
@@ -1530,7 +1531,8 @@ I18N.ko = {
     spentSub: '괜찮아요. 기록만 남겨도 절반은 성공이에요. 연속 참기는 0회로 다시 시작해요.',
     spentTip: '다음에는 금액을 조금 더 작게 잡거나 유형을 바꿔 60초부터 다시 도전해 보세요.',
     spentGo: '절약 기록 보기',
-    spentAgain: '다시 도전하기'
+    spentAgain: '다시 도전하기',
+    cheer: '잠깐 참아본 사람은 다음에도 같은 돈을 아낄 수 있어요. 결정은 그다음에 해도 늦지 않아요.'
   },
 
   save: {
@@ -1875,7 +1877,8 @@ I18N.en = {
     spentSub: 'That is okay. Recording it is already half the win. Your resisting streak restarts at 0.',
     spentTip: 'Next time, try a smaller amount or a different type and take the 60 seconds again.',
     spentGo: 'Open savings record',
-    spentAgain: 'Try again'
+    spentAgain: 'Try again',
+    cheer: 'Anyone who pauses once can save the same money next time. It is fine to decide after the pause.'
   },
 
   save: {
@@ -2221,7 +2224,8 @@ I18N.ja = {
     spentSub: '大丈夫です。記録を残すだけでも半分は成功です。連続我慢は0回からまた始まります。',
     spentTip: '次は金額を少し小さくするか、種類を変えて60秒からまた挑戦してみましょう。',
     spentGo: '節約記録を見る',
-    spentAgain: 'もう一度挑戦'
+    spentAgain: 'もう一度挑戦',
+    cheer: '少し立ち止まれた人は、次も同じお金を節約できます。決めるのはその後でも遅くありません。'
   },
 
   save: {
@@ -2567,7 +2571,8 @@ I18N.zh = {
     spentSub: '没关系。记录下来就已经成功了一半。连续忍住次数会从0重新开始。',
     spentTip: '下次可以把金额设小一点，或换个类型，再从60秒重新挑战。',
     spentGo: '查看省钱记录',
-    spentAgain: '重新挑战'
+    spentAgain: '重新挑战',
+    cheer: '能先停一下的人，下次也能省下同样的钱。停一下之后再决定也不迟。'
   },
 
   save: {
@@ -3970,6 +3975,7 @@ var IB_DATA = {
         '<div class="result-box" id="resWork"><b>' + esc(T('work.savedTitle')) + '</b><p>' + esc(T('work.saved', { dur: durTxt })) + '</p></div>' +
         (savedGid ? '<div class="result-box" id="resReal"><b>' + esc(T('real.resultTitle')) + '</b><p>' + esc(T('real.' + savedGid + 'B')) + '</p></div>' : '') +
         (altTxt ? '<div class="result-box" id="resAlt"><b>' + esc(T('done.recTitle')) + '</b><p>' + esc(T('result.savedAlt', { action: actionText(d.actionId, 't') })) + ' — ' + esc(actionText(d.actionId, 'r')) + '</p></div>' : '') +
+        '<p class="cheer" id="resCheer">' + esc(T('result.cheer')) + '</p>' +
         '<div class="result-actions">' +
         '<button type="button" class="btn primary big" id="btnResGo">' + esc(T('result.savedGo')) + '</button>' +
         '<button type="button" class="btn ghost big" id="btnResAgain">' + esc(T('result.savedAgain')) + '</button>' +
@@ -3982,6 +3988,7 @@ var IB_DATA = {
         '<div class="result-box" id="resWork"><b>' + esc(T('work.savedTitle')) + '</b><p>' + esc(T('work.spent', { dur: durTxt })) + '</p></div>' +
         (spentGid ? '<div class="result-box" id="resReal"><b>' + esc(T('real.resultTitle')) + '</b><p>' + esc(T('real.' + spentGid + 'B')) + '</p></div>' : '') +
         '<div class="result-box" id="resTip"><b>' + esc(T('guide.oppT')) + '</b><p>' + esc(T('result.spentTip')) + '</p></div>' +
+        '<p class="cheer" id="resCheer">' + esc(T('result.cheer')) + '</p>' +
         '<div class="result-actions">' +
         '<button type="button" class="btn primary big" id="btnResGo">' + esc(T('result.spentGo')) + '</button>' +
         '<button type="button" class="btn ghost big" id="btnResAgain">' + esc(T('result.spentAgain')) + '</button>' +
