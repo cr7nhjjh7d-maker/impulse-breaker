@@ -1174,6 +1174,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
                 </div>
                 <p class="help" id="wageErr" hidden></p>
                 <div class="wb-btns">
+                  <button type="button" class="btn ghost" id="btnWage2027" data-i18n="work.wage2027"></button>
                   <button type="button" class="btn ghost" id="btnWageReset" data-i18n="work.wageDefault"></button>
                 </div>
                 <p class="help" id="wageHelp" data-i18n="work.wageHelp"></p>
@@ -1742,12 +1743,14 @@ I18N.ko = {
     saved: '이 돈은 약 {dur} 일해서 버는 돈이에요. 그만큼 일하지 않고 지켰어요.',
     spent: '이 돈은 약 {dur} 일해서 버는 돈이에요. 다음엔 이 시간을 떠올려 보세요.',
     empty: '금액을 입력하면 약 몇 분 일해야 버는 돈인지 바로 보여줘요.',
-    src: '출처: 고용노동부 고시 제2025-47호(2025.8.5.) · 2026.1.1~12.31 적용 · 세전 단순 환산',
-    srcCustom: '직접 설정한 시급 기준 · 기본값은 2026년 최저시급 10,320원이에요.',
+    src: '출처: 고용노동부 고시 제2025-47호(2026.1.1~12.31, 10,320원) · 제2026-60호(2027.1.1~12.31, 10,700원) · 세전 단순 환산',
+    srcCustom: '직접 설정한 시급 기준 · 기본값은 2026년 최저시급 10,320원이에요. 2027년부터는 10,700원이에요.',
     wageLabel: '기준 시급 (원/시간)',
     wageUnit: '원/시간',
     wagePh: '예: 10320',
-    wageHelp: '기본값은 2026년 대한민국 최저시급 시간급 10,320원이에요. 내 시급이나 다른 기준이 있으면 바꿔서 환산할 수 있어요.',
+    wageHelp: '기본값은 2026년 대한민국 최저시급 시간급 10,320원이에요. 2027년 1월 1일부터는 시간급 10,700원(고용노동부 고시 제2026-60호, 월 환산 2,236,300원)이 적용돼요. 아래 버튼으로 2027 기준을 바로 넣거나 내 시급을 직접 입력해 환산할 수 있어요.',
+    wage2027: '2027 최저시급(10,700원) 적용',
+    wage2027Saved: '2027년 최저시급(10,700원/시간)으로 바꿨어요',
     wageSave: '시급 저장',
     wageDefault: '기본 시급으로 되돌리기',
     wageSaved: '시급을 {wage}/시간으로 바꿨어요',
@@ -2090,12 +2093,14 @@ I18N.en = {
     saved: 'This money equals about {dur} of work — time you did not have to work.',
     spent: 'This money equals about {dur} of work. Remember that time next round.',
     empty: 'Enter an amount to see how long you would have to work to earn it.',
-    src: 'Source: Korean Ministry of Employment and Labor Notice No. 2025-47 (5 Aug 2025), in effect 1 Jan–31 Dec 2026. Simple pre-tax equivalent.',
-    srcCustom: 'Using your own hourly wage. Default: 2026 Korean minimum wage of ₩10,320/hr.',
+    src: 'Source: Korean Ministry of Employment and Labor Notice No. 2025-47 (₩10,320/hr, 1 Jan–31 Dec 2026) · No. 2026-60 (₩10,700/hr, 1 Jan–31 Dec 2027). Simple pre-tax equivalent.',
+    srcCustom: 'Using your own hourly wage. Default: 2026 Korean minimum wage of ₩10,320/hr (₩10,700/hr from 2027).',
     wageLabel: 'Hourly wage (₩/hr)',
     wageUnit: '₩/hr',
     wagePh: 'e.g. 10320',
-    wageHelp: 'The default is Korea’s 2026 minimum wage of ₩10,320 per hour. You can enter your own hourly wage to convert with it.',
+    wageHelp: 'The default is Korea’s 2026 minimum wage of ₩10,320 per hour. From 1 Jan 2027 the minimum wage is ₩10,700/hr (Ministry of Employment and Labor Notice No. 2026-60; ₩2,236,300/month). Use the button below for the 2027 rate, or enter your own hourly wage.',
+    wage2027: 'Use 2027 minimum wage (₩10,700)',
+    wage2027Saved: 'Hourly wage set to the 2027 minimum (₩10,700/hr)',
     wageSave: 'Save wage',
     wageDefault: 'Reset to default wage',
     wageSaved: 'Hourly wage set to {wage}/hr',
@@ -2438,12 +2443,14 @@ I18N.ja = {
     saved: 'このお金は約{dur}働いて稼ぐ金額です。その分働かずに守りました。',
     spent: 'このお金は約{dur}働いて稼ぐ金額です。次はこの時間を思い出してみてください。',
     empty: '金額を入力すると、約何分働いて稼ぐ金額かをすぐ表示します。',
-    src: '出典：韓国雇用労働部告示第2025-47号（2025.8.5）・2026.1.1〜12.31適用・税引前の単純換算',
-    srcCustom: '設定した時給で換算しています。既定値は2026年の最低賃金 10,320ウォンです。',
+    src: '出典：韓国雇用労働部告示第2025-47号（2026.1.1〜12.31・10,320ウォン）・第2026-60号（2027.1.1〜12.31・10,700ウォン）・税引前の単純換算',
+    srcCustom: '設定した時給で換算しています。既定値は2026年の最低賃金 10,320ウォンです（2027年からは10,700ウォン）。',
     wageLabel: '基準時給（ウォン/時間）',
     wageUnit: 'ウォン/時間',
     wagePh: '例：10320',
-    wageHelp: '既定値は2026年の韓国最低賃金 時給10,320ウォンです。自分の時給や別の基準があれば変更して換算できます。',
+    wageHelp: '既定値は2026年の韓国最低賃金 時給10,320ウォンです。2027年1月1日からは時給10,700ウォン（雇用労働部告示第2026-60号・月換算2,236,300ウォン）が適用されます。下のボタンで2027年の基準に切り替えるか、自分の時給を入力して換算できます。',
+    wage2027: '2027年最低賃金（10,700ウォン）を適用',
+    wage2027Saved: '2027年の最低賃金（時給10,700ウォン）に変更しました',
     wageSave: '時給を保存',
     wageDefault: '既定の時給に戻す',
     wageSaved: '時給を{wage}/時間に変更しました',
@@ -2786,12 +2793,14 @@ I18N.zh = {
     saved: '这笔钱相当于工作约{dur}才能赚到，你守住了这段时间。',
     spent: '这笔钱相当于工作约{dur}才能赚到。下次先想想这段时间。',
     empty: '输入金额后，马上显示相当于要工作多久才能赚到。',
-    src: '来源：韩国雇佣劳动部告示第2025-47号（2025.8.5）·2026.1.1~12.31适用·税前简单换算',
-    srcCustom: '按你设定的时薪换算。默认值为2026年最低时薪10,320韩元。',
+    src: '来源：韩国雇佣劳动部告示第2025-47号（2026.1.1~12.31·10,320韩元）·第2026-60号（2027.1.1~12.31·10,700韩元）·税前简单换算',
+    srcCustom: '按你设定的时薪换算。默认值为2026年最低时薪10,320韩元（2027年起为10,700韩元）。',
     wageLabel: '基准时薪（韩元/小时）',
     wageUnit: '韩元/小时',
     wagePh: '例：10320',
-    wageHelp: '默认值为2026年韩国最低时薪每小时10,320韩元。如有自己的时薪或其他标准，可以修改后再换算。',
+    wageHelp: '默认值为2026年韩国最低时薪每小时10,320韩元。自2027年1月1日起适用每小时10,700韩元（雇佣劳动部告示第2026-60号，月换算2,236,300韩元）。可点击下方按钮直接套用2027年标准，或输入自己的时薪换算。',
+    wage2027: '套用2027年最低时薪（10,700韩元）',
+    wage2027Saved: '已改为2027年最低时薪（每小时10,700韩元）',
     wageSave: '保存时薪',
     wageDefault: '恢复默认时薪',
     wageSaved: '时薪已改为{wage}/小时',
@@ -2855,6 +2864,8 @@ I18N.zh = {
      대략적인 참고 가정입니다. 실제 가격·금리는 달라질 수 있어요.
    · WAGE: 2026년 대한민국 최저시급 시간급 10,320원
      (고용노동부 고시 제2025-47호, 2025.8.5. 고시, 2026.1.1~12.31 적용)
+   · WAGE.nextHourly: 2027년 최저시급 10,700원
+     (고용노동부 고시 제2026-60호, 2026.8.5. 고시, 2027.1.1~12.31 적용 · 월 환산 2,236,300원)
    ============================================================ */
 var IB_DATA = {
   APP: 'impulse-breaker',
@@ -2875,7 +2886,7 @@ var IB_DATA = {
     { id: 'buffer', amount: 100000 }
   ],
   /* 최저시급 노동시간 환산 — 기본 시급(원/시간)과 직접 설정 범위 */
-  WAGE: { hourly: 10320, year: 2026, min: 100, max: 1000000 },
+  WAGE: { hourly: 10320, year: 2026, nextHourly: 10700, nextYear: 2027, min: 100, max: 1000000 },
   /* 기회비용 환산 — kind 'count': 금액 ÷ cost, kind 'rate': 금액 × rate (1년 이자) */
   OPPS: [
     { id: 'exam_fee', kind: 'count', cost: 14500 },
@@ -3721,6 +3732,16 @@ var IB_DATA = {
     $('btnWage').setAttribute('aria-expanded', 'false');
     updateWork();
     toast(T('work.wageSaved', { wage: fmtWon(v.value) }));
+  }
+  function applyWage2027() {
+    var v = (DATA.WAGE && Number(DATA.WAGE.nextHourly)) || 10700;
+    state.wage = v;
+    write(K_WAGE, { hourly: v });
+    $('wageErr').hidden = true;
+    $('wageBox').hidden = true;
+    $('btnWage').setAttribute('aria-expanded', 'false');
+    updateWork();
+    toast(T('work.wage2027Saved'));
   }
   function resetWage() {
     state.wage = null;
@@ -4674,6 +4695,7 @@ var IB_DATA = {
     $('btnWage').addEventListener('click', toggleWageBox);
     $('btnWageSave').addEventListener('click', saveWage);
     $('btnWageReset').addEventListener('click', resetWage);
+    if ($('btnWage2027')) $('btnWage2027').addEventListener('click', applyWage2027);
     $('inWage').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveWage(); } });
     /* 음성 명령 바 */
     $('btnMic').addEventListener('click', toggleMic);
